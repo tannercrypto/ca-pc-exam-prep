@@ -2,6 +2,7 @@ import {
   normalizeData, defaultTimerFor, isFullExam, createAttempt, gradeAttempt, submitAttempt,
   remainingSeconds, formatClock, buildExport, LETTERS,
 } from './logic.mjs';
+import { isConfigured, saveNow, flushQueue, buildResultPayload, isSaved, queuedIds } from './results-sync.mjs';
 
 const KEY_HISTORY = 'capc.history.v1';
 const KEY_CURRENT = 'capc.current.v1';
@@ -296,6 +297,33 @@ function finalize(reason) {
   writeJSON(KEY_CURRENT, null);
   state.filter = 'all';
   go(`#/results/${encodeURIComponent(a.attemptId)}`);
+  trySave(a);
+}
+
+/* ---------- background result saving ---------- */
+const saveStatus = {}; // attemptId -> 'saving' | 'saved' | 'failed'
+function saveStatusHTML(attemptId) {
+  if (!isConfigured()) return '';
+  const st = saveStatus[attemptId] || (isSaved(attemptId) ? 'saved' : queuedIds().includes(attemptId) ? 'failed' : null);
+  if (!st) return '';
+  if (st === 'saving') return '<div class="small muted" data-testid="save-status" data-state="saving">Saving to your results log…</div>';
+  if (st === 'saved') return '<div class="small muted" data-testid="save-status" data-state="saved">Saved to your results log</div>';
+  return `<div class="small muted" data-testid="save-status" data-state="failed">Couldn't save, use Export as a backup. <button type="button" class="linkbtn" data-action="retry-save" data-attempt="${esc(attemptId)}">Retry</button></div>`;
+}
+function paintSaveStatus(attemptId) {
+  const el = document.querySelector('[data-save-slot]');
+  if (el && el.dataset.saveSlot === attemptId) el.innerHTML = saveStatusHTML(attemptId);
+}
+async function trySave(a) {
+  if (!isConfigured()) return;
+  const set = getSet(a.setId);
+  const payload = buildResultPayload(a, set, { userAgent: navigator.userAgent });
+  if (!payload) return;
+  saveStatus[a.attemptId] = 'saving';
+  paintSaveStatus(a.attemptId);
+  const r = await saveNow(payload);
+  saveStatus[a.attemptId] = r.ok ? 'saved' : 'failed';
+  paintSaveStatus(a.attemptId);
 }
 
 /* ---------- results ---------- */
@@ -373,6 +401,7 @@ function viewResults(attemptId) {
       <div class="score-big" data-testid="score">${s.correct}/${s.total}</div>
       <div class="score-sub" data-testid="percent">${s.percent}%</div>
       <div class="small muted">Submitted ${esc(fmtDate(a.submittedAt))} · time ${esc(fmtDuration(s.durationSeconds))}</div>
+      <div data-save-slot="${esc(a.attemptId)}">${saveStatusHTML(a.attemptId)}</div>
     </div>
     <div class="stats" data-testid="stats">
       <div class="stat"><div class="v" data-stat="guessed">${s.guessed}</div><div class="l">Guessed (${s.guessedCorrect} right)</div></div>
@@ -504,6 +533,11 @@ document.addEventListener('click', async (e) => {
     case 'filter': state.filter = b.dataset.filter; return viewResults(state.reviewAttemptId);
     case 'open-attempt': state.filter = 'all'; return go(`#/results/${encodeURIComponent(b.dataset.attempt)}`);
     case 'retake': return go(`#/setup/${encodeURIComponent(b.dataset.setId)}`);
+    case 'retry-save': {
+      const att = findAttempt(b.dataset.attempt);
+      if (att) trySave(att);
+      return;
+    }
     case 'export-one': {
       const att = findAttempt(b.dataset.attempt);
       if (att) downloadJSON(buildExport([att], state.data), `practice-results-${att.setId}-${exportStamp()}.json`);
@@ -582,5 +616,7 @@ async function boot() {
   // Debug/testing hook (read-only snapshot of state; no network).
   window.__practice = { state, gradeAttempt };
   route();
+  // Retry any saves that failed earlier (deduped by client_attempt_id).
+  if (state.data && isConfigured()) flushQueue().catch(() => {});
 }
 boot();

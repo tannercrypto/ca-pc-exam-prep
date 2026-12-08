@@ -347,3 +347,45 @@ export function buildExport(attempts, data, now = Date.now()) {
     attempts: out,
   };
 }
+
+export const APP_VERSION = 'results-sync-1';
+
+/**
+ * Build the row that is saved to the private results table for one submitted attempt.
+ * Letters are mapped back to the ORIGINAL choice keys (undoing the shuffle); the shuffle
+ * that was shown is kept in display_order. Returns null if the attempt's set is unknown.
+ */
+export function buildResultPayload(attempt, set, opts = {}) {
+  if (!attempt || !set) return null;
+  const { rows, summary } = gradeAttempt(attempt, set);
+  const limitSeconds = attempt.timer?.enabled ? attempt.timer.limitSeconds : null;
+  return {
+    client_attempt_id: String(attempt.attemptId),
+    completed_at: attempt.submittedAt,
+    set_id: String(attempt.setId),
+    set_title: attempt.setTitle ?? null,
+    score_correct: summary.correct,
+    score_total: summary.total,
+    score_pct: summary.percent,
+    domain_scores: summary.byDomain.map((d) => ({ domain: d.domain, correct: d.correct, total: d.total, pct: d.percent })),
+    guessed_count: summary.guessed,
+    guessed_correct: summary.guessedCorrect,
+    flagged_count: summary.flagged,
+    time_taken_seconds: summary.durationSeconds,
+    timer_enabled: !!attempt.timer?.enabled,
+    time_limit_minutes: limitSeconds ? Math.round(limitSeconds / 60) : null,
+    answers: rows.map((r) => ({
+      question_id: r.id,
+      domain: r.domain,
+      topic: r.topic,
+      selected: r.selected.originalKey,
+      correct_answer: r.correct.originalKey,
+      is_correct: r.isCorrect,
+      guessed: r.guess,
+      flagged: r.flagged,
+      display_order: r.displayOrder.join(''),
+    })),
+    user_agent: opts.userAgent ? String(opts.userAgent).slice(0, 300) : null,
+    app_version: APP_VERSION,
+  };
+}

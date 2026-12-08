@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {
   normalizeData, makeDisplayOrder, displayedLetterFor, originalKeyFor, seededRng, createAttempt,
   gradeAttempt, submitAttempt, buildExport, isFullExam, defaultTimerFor, remainingSeconds, formatClock,
-  shuffleArray, LETTERS,
+  shuffleArray, LETTERS, buildResultPayload,
 } from '../js/logic.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -228,4 +228,69 @@ test('validator: accepts real file, rejects bad choices / answer / duplicate ids
   writeFileSync(junk, '{not json');
   try { execFileSync('node', [script, junk], { stdio: 'pipe' }); assert.fail('expected nonzero exit'); }
   catch (e) { assert.equal(e.status, 1); }
+});
+
+test('buildResultPayload: original-letter mapping, domain scores, guess counts', () => {
+  const data = normalizeData(JSON.parse(readFileSync(join(here, '..', 'data', 'questions.json'), 'utf8')));
+  const set = data.sets[0];
+  const a = createAttempt(set, { rng: seededRng(7), now: 1_000_000, timer: { enabled: true, minutes: 20 }, attemptId: 'att-test-1' });
+  const [q1, q2, q3] = set.questions;
+  const wrongKey = (q) => q.choices.find((c) => c.key !== q.answer).key;
+  a.responses[q1.id] = { displayed: displayedLetterFor(a.orders[q1.id], q1.answer), guess: true, flagged: false };
+  a.responses[q2.id] = { displayed: displayedLetterFor(a.orders[q2.id], wrongKey(q2)), guess: true, flagged: true };
+  a.responses[q3.id] = { displayed: displayedLetterFor(a.orders[q3.id], wrongKey(q3)), guess: false, flagged: false };
+  submitAttempt(a, 'user', 1_000_000 + 125_000);
+  const p = buildResultPayload(a, set, { userAgent: 'UA' });
+  assert.equal(p.client_attempt_id, 'att-test-1');
+  assert.equal(p.set_id, set.id);
+  assert.equal(p.score_total, set.questions.length);
+  assert.equal(p.score_correct, 1);
+  assert.equal(p.guessed_count, 2);
+  assert.equal(p.guessed_correct, 1);
+  assert.equal(p.flagged_count, 1);
+  assert.equal(p.time_taken_seconds, 125);
+  assert.equal(p.timer_enabled, true);
+  assert.equal(p.time_limit_minutes, 20);
+  assert.equal(p.answers.length, set.questions.length);
+  const r1 = p.answers[0], r2 = p.answers[1], r4 = p.answers[3];
+  assert.equal(r1.selected, q1.answer); assert.equal(r1.correct_answer, q1.answer); assert.equal(r1.is_correct, true);
+  assert.equal(r2.selected, wrongKey(q2)); assert.equal(r2.is_correct, false); assert.equal(r2.guessed, true); assert.equal(r2.flagged, true);
+  assert.equal(r4.selected, null); assert.equal(r4.is_correct, false);
+  for (const r of p.answers) { assert.match(r.correct_answer, /^[A-D]$/); assert.equal(r.display_order.length, 4); }
+  // Letters are ORIGINAL keys, not the displayed ones: shuffled order differs for at least one question.
+  assert.ok(p.answers.some((r) => r.display_order !== 'ABCD'));
+  const sum = p.domain_scores.reduce((n, d) => n + d.correct, 0);
+  assert.equal(sum, 1);
+  assert.equal(p.domain_scores.reduce((n, d) => n + d.total, 0), set.questions.length);
+  for (const d of p.domain_scores) assert.deepEqual(Object.keys(d).sort(), ['correct', 'domain', 'pct', 'total']);
+  assert.equal(p.user_agent, 'UA');
+  assert.equal(buildResultPayload(a, null), null);
+});
+
+test('results-sync: 201 ok, 409 duplicate treated as saved, 5xx/network queued then flushed', async () => {
+  const store = new Map();
+  globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  const sync = await import('../js/results-sync.mjs');
+  const cfg = { url: 'https://x.supabase.co/', key: 'anon-key', table: 'practice_results' };
+  const calls = [];
+  const mk = (status, body) => async (url, init) => { calls.push({ url, init }); if (status === 0) throw new Error('net'); return { status, json: async () => body }; };
+  const payload = { client_attempt_id: 'a1', set_id: 's' };
+  let r = await sync.saveNow(payload, cfg, mk(201));
+  assert.equal(r.ok, true);
+  assert.equal(calls[0].url, 'https://x.supabase.co/rest/v1/practice_results');
+  assert.equal(calls[0].init.headers.Prefer, 'return=minimal');
+  assert.equal(calls[0].init.headers.apikey, 'anon-key');
+  assert.equal(sync.queuedIds().length, 0);
+  r = await sync.saveNow({ client_attempt_id: 'a2', set_id: 's' }, cfg, mk(409, { code: '23505' }));
+  assert.equal(r.ok, true); assert.equal(r.duplicate, true);
+  r = await sync.saveNow({ client_attempt_id: 'a3', set_id: 's' }, cfg, mk(0));
+  assert.equal(r.ok, false);
+  assert.deepEqual(sync.queuedIds(), ['a3']);
+  r = await sync.saveNow({ client_attempt_id: 'a3', set_id: 's' }, cfg, mk(500));
+  assert.deepEqual(sync.queuedIds(), ['a3']); // deduped
+  assert.equal(await sync.flushQueue(cfg, mk(201)), 1);
+  assert.deepEqual(sync.queuedIds(), []);
+  assert.equal(sync.isSaved('a3'), true);
+  assert.equal(sync.isConfigured({ url: '', key: '' }), false);
+  delete globalThis.localStorage;
 });
