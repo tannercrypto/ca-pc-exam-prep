@@ -1,0 +1,12 @@
+{
+  "name": "ca-pc-exam-prep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static practice-test site for the California Property & Casualty Broker-Agent exam",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "sync": "./sync.sh"
+  }
+}

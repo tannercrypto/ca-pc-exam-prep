@@ -1,0 +1,231 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  normalizeData, makeDisplayOrder, displayedLetterFor, originalKeyFor, seededRng, createAttempt,
+  gradeAttempt, submitAttempt, buildExport, isFullExam, defaultTimerFor, remainingSeconds, formatClock,
+  shuffleArray, LETTERS,
+} from '../js/logic.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const raw = JSON.parse(readFileSync(join(here, '..', 'data', 'questions.json'), 'utf8'));
+const data = normalizeData(raw);
+const set = data.sets[0];
+
+test('real questions.json normalizes: 1 set, 15 questions, no warnings', () => {
+  assert.equal(data.sets.length, 1);
+  assert.equal(set.questions.length, 15);
+  assert.deepEqual(data.warnings, []);
+});
+
+test('normalizeData tolerates missing optional fields and bad entries', () => {
+  const d = normalizeData({ sets: [
+    { questions: [
+      { id: 'x1', question: 'q', choices: { A: 'a', B: 'b', C: 'c', D: 'd' }, answer: 'a' },
+      { id: 'x1', question: 'dup', choices: { A: 'a', B: 'b', C: 'c', D: 'd' }, answer: 'B' },
+      { id: 'bad', question: 'only 3', choices: { A: 'a', B: 'b', C: 'c' }, answer: 'A' },
+      { id: 'bad2', question: 'bad answer', choices: { A: 'a', B: 'b', C: 'c', D: 'd' }, answer: 'E' },
+    ] },
+    null,
+  ] });
+  const s = d.sets[0];
+  assert.equal(s.id, 'set-1');
+  assert.equal(s.title, 'set-1');
+  assert.equal(s.questions.length, 2);
+  assert.equal(s.questions[0].answer, 'A');
+  assert.equal(s.questions[0].domain, 'Uncategorized');
+  assert.equal(s.questions[0].explanation, '');
+  assert.deepEqual(s.questions[0].wrong, {});
+  assert.equal(s.questions[1].id, 'x1~2');
+  assert.ok(d.warnings.length >= 4, d.warnings.join('\n'));
+  assert.equal(normalizeData(null).sets.length, 0);
+});
+
+test('shuffleArray is a permutation and does not mutate input', () => {
+  const src = ['A', 'B', 'C', 'D'];
+  for (let seed = 1; seed <= 50; seed++) {
+    const out = shuffleArray(src, seededRng(seed));
+    assert.deepEqual([...out].sort(), src);
+  }
+  assert.deepEqual(src, ['A', 'B', 'C', 'D']);
+});
+
+test('display order maps displayed letters to original keys and back', () => {
+  const q = set.questions[0];
+  for (let seed = 1; seed <= 200; seed++) {
+    const order = makeDisplayOrder(q, seededRng(seed));
+    assert.deepEqual([...order].sort(), LETTERS);
+    for (let i = 0; i < 4; i++) {
+      const displayed = LETTERS[i];
+      const orig = originalKeyFor(order, displayed);
+      assert.equal(orig, order[i]);
+      assert.equal(displayedLetterFor(order, orig), displayed);
+    }
+  }
+  assert.equal(originalKeyFor(['B', 'A', 'D', 'C'], null), null);
+});
+
+test('shuffle produces every permutation over many seeds', () => {
+  const seen = new Set();
+  const q = set.questions[0];
+  for (let seed = 1; seed <= 3000; seed++) seen.add(makeDisplayOrder(q, seededRng(seed)).join(''));
+  assert.equal(seen.size, 24);
+});
+
+test('createAttempt shuffles; shuffle:false keeps original order', () => {
+  const a = createAttempt(set, { rng: seededRng(7), now: 1000 });
+  const b = createAttempt(set, { shuffle: false, now: 1000 });
+  for (const q of set.questions) assert.deepEqual(b.orders[q.id], LETTERS);
+  const changed = set.questions.filter((q) => a.orders[q.id].join('') !== 'ABCD').length;
+  assert.ok(changed > 0, 'expected at least one shuffled question');
+  assert.equal(a.status, 'in_progress');
+  assert.equal(a.setId, 'diag-1');
+});
+
+// Build a deterministic attempt and answer it according to a plan.
+function answerPlan(attempt, s, plan) {
+  for (const [qid, p] of Object.entries(plan)) {
+    const q = s.questions.find((x) => x.id === qid);
+    const r = attempt.responses[qid];
+    if (p.pick === 'correct') r.displayed = displayedLetterFor(attempt.orders[qid], q.answer);
+    else if (p.pick === 'wrong') {
+      const wrongOrig = q.choices.find((c) => c.key !== q.answer).key;
+      r.displayed = displayedLetterFor(attempt.orders[qid], wrongOrig);
+    } else if (p.pick === 'unanswered') r.displayed = null;
+    r.guess = !!p.guess;
+    r.flagged = !!p.flagged;
+  }
+}
+
+test('grading with shuffled choices: correctness uses original keys, letters shown as displayed', () => {
+  const a = createAttempt(set, { rng: seededRng(42), now: 0 });
+  const plan = {
+    'D1-01': { pick: 'correct' },
+    'D1-02': { pick: 'correct', guess: true },
+    'D1-03': { pick: 'wrong', guess: true },
+    'D1-04': { pick: 'wrong' },
+    'D1-05': { pick: 'correct', flagged: true },
+    'D1-06': { pick: 'unanswered' },
+  };
+  answerPlan(a, set, plan);
+  for (const q of set.questions) {
+    if (!plan[q.id]) a.responses[q.id].displayed = displayedLetterFor(a.orders[q.id], q.answer);
+  }
+  submitAttempt(a, 'user', 60_000);
+  const { rows, summary } = gradeAttempt(a, set);
+  // 15 total: D1-03 wrong, D1-04 wrong, D1-06 unanswered => 12 correct
+  assert.equal(summary.total, 15);
+  assert.equal(summary.correct, 12);
+  assert.equal(summary.percent, 80);
+  assert.equal(summary.guessed, 2);
+  assert.equal(summary.guessedCorrect, 1);
+  assert.equal(summary.wrongConfident, 1); // D1-04 only; unanswered is not "confident"
+  assert.equal(summary.unanswered, 1);
+  assert.equal(summary.flagged, 1);
+  assert.equal(summary.durationSeconds, 60);
+  const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
+  for (const r of rows) {
+    const q = set.questions.find((x) => x.id === r.id);
+    // displayed correct letter must point at the original answer key
+    assert.equal(originalKeyFor(r.displayOrder, r.correct.displayedLetter), q.answer);
+    for (const c of r.displayedChoices) assert.equal(c.text, q.choices.find((x) => x.key === c.original).text);
+    // wrong reasons are attached to the right displayed choice
+    for (const c of r.displayedChoices) if (!c.isCorrect) assert.equal(c.whyWrong, q.wrong[c.original]);
+  }
+  assert.equal(byId['D1-03'].isCorrect, false);
+  assert.equal(byId['D1-03'].guess, true);
+  assert.equal(byId['D1-06'].answered, false);
+  assert.equal(byId['D1-06'].selected.displayedLetter, null);
+});
+
+test('domain breakdown', () => {
+  const a = createAttempt(set, { shuffle: false, now: 0 });
+  for (const q of set.questions) a.responses[q.id].displayed = q.answer; // all correct
+  const { summary } = gradeAttempt(a, set, { now: 1000 });
+  const d = Object.fromEntries(summary.byDomain.map((x) => [x.domain, x]));
+  assert.deepEqual(d['General Insurance'], { domain: 'General Insurance', correct: 10, total: 10, percent: 100 });
+  assert.equal(d['Personal Lines'].total, 3);
+  assert.equal(d['Property Insurance'].total, 1);
+  assert.equal(d['Commercial'].total, 1);
+  assert.equal(summary.correct, 15);
+});
+
+test('no-shuffle attempt: displayed letters equal original keys', () => {
+  const a = createAttempt(set, { shuffle: false, now: 0 });
+  a.responses['D1-01'].displayed = 'A'; // wrong (answer B)
+  const row = gradeAttempt(a, set, { now: 0 }).rows[0];
+  assert.equal(row.selected.originalKey, 'A');
+  assert.equal(row.correct.displayedLetter, 'B');
+  assert.equal(row.isCorrect, false);
+});
+
+test('export contains ids, domains, answers, correctness, guess flags, timing, set id', () => {
+  const a = createAttempt(set, { rng: seededRng(3), now: Date.parse('2026-12-07T20:00:00Z') });
+  a.responses['D1-02'].guess = true;
+  submitAttempt(a, 'user', Date.parse('2026-12-07T20:05:00Z'));
+  const ex = buildExport([a], data, Date.parse('2026-12-07T21:00:00Z'));
+  assert.equal(ex.format, 'license-iq-practice-results');
+  const e = ex.attempts[0];
+  assert.equal(e.setId, 'diag-1');
+  assert.equal(e.durationSeconds, 300);
+  assert.equal(e.questions.length, 15);
+  const q2 = e.questions[1];
+  for (const k of ['id', 'domain', 'selectedDisplayedLetter', 'selectedOriginalKey', 'correctDisplayedLetter', 'correctOriginalKey', 'isCorrect', 'guess', 'flagged']) {
+    assert.ok(k in q2, `missing ${k}`);
+  }
+  assert.equal(q2.guess, true);
+  assert.equal(q2.correctOriginalKey, 'C');
+});
+
+test('full-exam detection and timer defaults', () => {
+  assert.equal(isFullExam(set), false);
+  assert.equal(defaultTimerFor(set).minutes, 30);
+  const mk = (n, title = 'x', extra = {}) => ({ id: 's', title, questions: Array.from({ length: n }, (_, i) => ({ id: `q${i}` })), ...extra });
+  assert.equal(isFullExam(mk(150)), true);
+  assert.equal(defaultTimerFor(mk(150)).minutes, 195);
+  assert.equal(isFullExam(mk(100, 'Full Exam Simulation 1')), true);
+  assert.equal(isFullExam(mk(100, 'Exam 2')), true);
+  assert.equal(isFullExam(mk(20, 'Diagnostic Round 3: exam prep')), false);
+  assert.equal(defaultTimerFor(mk(100, 'x', { timeLimitMinutes: 60 })).minutes, 60);
+});
+
+test('timer remaining and clock formatting', () => {
+  const a = createAttempt(set, { timer: { enabled: true, minutes: 195 }, now: 0 });
+  assert.equal(a.timer.limitSeconds, 11700);
+  assert.equal(remainingSeconds(a, 0), 11700);
+  assert.equal(remainingSeconds(a, 11699_500), 1);
+  assert.equal(remainingSeconds(a, 99_999_999), 0);
+  assert.equal(formatClock(11700), '3:15:00');
+  assert.equal(formatClock(65), '01:05');
+  const b = createAttempt(set, { now: 0 });
+  assert.equal(remainingSeconds(b, 0), null);
+});
+
+test('validator: accepts real file, rejects bad choices / answer / duplicate ids, nonzero exit', () => {
+  const script = join(here, '..', 'tools', 'validate-questions.mjs');
+  const ok = execFileSync('node', [script, join(here, '..', 'data', 'questions.json')], { encoding: 'utf8' });
+  assert.match(ok, /0 error\(s\)/);
+  const dir = mkdtempSync(join(tmpdir(), 'val-'));
+  const bad = { sets: [{ id: 's', title: 't', questions: [
+    { id: 'q1', question: 'a', choices: { A: '1', B: '2', C: '3' }, answer: 'A' },
+    { id: 'q2', question: 'b', choices: { A: '1', B: '2', C: '3', D: '4' }, answer: 'E' },
+    { id: 'q2', question: 'c', choices: { A: '1', B: '2', C: '3', D: '4' }, answer: 'B' },
+  ] }] };
+  const badPath = join(dir, 'bad.json');
+  writeFileSync(badPath, JSON.stringify(bad));
+  let out = '';
+  try { execFileSync('node', [script, badPath], { encoding: 'utf8', stdio: 'pipe' }); assert.fail('expected nonzero exit'); }
+  catch (e) { assert.equal(e.status, 1); out = String(e.stderr); }
+  assert.match(out, /exactly 4 choices/);
+  assert.match(out, /is not one of A-D/);
+  assert.match(out, /duplicate question id "q2"/);
+  const junk = join(dir, 'junk.json');
+  writeFileSync(junk, '{not json');
+  try { execFileSync('node', [script, junk], { stdio: 'pipe' }); assert.fail('expected nonzero exit'); }
+  catch (e) { assert.equal(e.status, 1); }
+});
