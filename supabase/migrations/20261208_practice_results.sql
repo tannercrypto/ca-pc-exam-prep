@@ -35,8 +35,7 @@ create table public.practice_results (
     and pg_column_size(answers) <= 100000),
   constraint pr_domains check (
     jsonb_typeof(domain_scores) = 'array' and jsonb_array_length(domain_scores) <= 50
-    and pg_column_size(domain_scores) <= 10000),
-  constraint pr_completed check (completed_at is null or completed_at between now() - interval '2 days' and now() + interval '1 day')
+    and pg_column_size(domain_scores) <= 10000)
 );
 create index practice_results_completed_idx on public.practice_results (completed_at desc);
 

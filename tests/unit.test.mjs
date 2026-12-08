@@ -291,6 +291,10 @@ test('results-sync: 201 ok, 409 duplicate treated as saved, 5xx/network queued t
   assert.equal(await sync.flushQueue(cfg, mk(201)), 1);
   assert.deepEqual(sync.queuedIds(), []);
   assert.equal(sync.isSaved('a3'), true);
+  assert.equal(calls[0].init.headers.Authorization, 'Bearer anon-key');
+  await sync.saveNow({ client_attempt_id: 'a9', set_id: 's' }, { ...cfg, key: 'sb_publishable_x' }, mk(201));
+  assert.equal(calls.at(-1).init.headers.Authorization, undefined);
+  assert.equal(calls.at(-1).init.headers.apikey, 'sb_publishable_x');
   assert.equal(sync.isConfigured({ url: '', key: '' }), false);
   delete globalThis.localStorage;
 });

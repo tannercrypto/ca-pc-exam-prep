@@ -17,6 +17,10 @@ const CHROME = process.env.CHROME_PATH || '/usr/bin/google-chrome';
 const LETTERS = ['A', 'B', 'C', 'D'];
 mkdirSync(SHOTS, { recursive: true });
 
+const cfgSrc = readFileSync(join(here, '..', 'js', 'config.mjs'), 'utf8');
+const SB_URL = (cfgSrc.match(/SUPABASE_URL\s*=\s*'([^']*)'/) || [])[1] || '';
+const SB_HOST = SB_URL ? new URL(SB_URL).hostname : null;
+const STUB_SAVE = process.env.E2E_STUB_SAVE === '1'; // local runs: fake the Supabase endpoint (no real rows)
 const bank = JSON.parse(readFileSync(join(here, '..', 'data', 'questions.json'), 'utf8'));
 const set = bank.sets[0];
 
@@ -32,12 +36,24 @@ await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile
 const consoleErrors = [];
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
 page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
-page.on('requestfailed', (r) => consoleErrors.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`));
+page.on('requestfailed', (r) => consoleErrors.push(`requestfailed: ${r.method()} ${r.url()} ${r.failure()?.errorText}`));
 const badResponses = [];
 page.on('response', (r) => { if (r.status() >= 400) badResponses.push(`${r.status()} ${r.url()}`); });
 
+const saveReqs = []; // observed POSTs to the results table
+page.on('request', (r) => { if (SB_HOST && r.url().startsWith(`${SB_URL}/rest/v1/practice_results`) && r.method() === 'POST') saveReqs.push({ headers: r.headers(), body: r.postData(), status: null }); });
+page.on('response', (r) => { const q = saveReqs.find((x) => x.status === null && r.url().startsWith(`${SB_URL}/rest/v1/practice_results`) && r.request().method() === 'POST'); if (q) q.status = r.status(); });
+if (STUB_SAVE && SB_HOST) {
+  await page.setRequestInterception(true);
+  page.on('request', (r) => {
+    if (!r.url().startsWith(SB_URL)) return r.continue();
+    const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST,OPTIONS' };
+    if (r.method() === 'OPTIONS') return r.respond({ status: 204, headers: cors });
+    return r.respond({ status: 201, headers: cors, contentType: 'text/plain', body: ' ' });
+  });
+}
 const externalRequests = [];
-page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost', 'tannercrypto.github.io'].includes(u.hostname) && !u.protocol.startsWith('data')) externalRequests.push(r.url()); });
+page.on('request', (r) => { const u = new URL(r.url()); if (!['127.0.0.1', 'localhost', 'tannercrypto.github.io', SB_HOST].includes(u.hostname) && !u.protocol.startsWith('data')) externalRequests.push(r.url()); });
 
 // Plan: for each question, what to answer and which toggles.
 // pick: 'correct' | 'wrong' | 'unanswered'
@@ -142,6 +158,28 @@ try {
   check(guessedLabel.includes(`(${expected.guessedCorrect} right)`), `guessed label "${guessedLabel}", expected (${expected.guessedCorrect} right)`);
   check(stats.wrongConfident === expected.wrongConfident, `wrong while confident = ${stats.wrongConfident}, expected ${expected.wrongConfident}`);
   check(stats.flagged === expected.flagged, `flagged = ${stats.flagged}, expected ${expected.flagged}`);
+
+  if (SB_HOST) {
+    await page.waitForSelector('[data-testid="save-status"][data-state="saved"]', { timeout: 15000 }).catch(() => {});
+    const st = await page.$eval('[data-testid="save-status"]', (e) => e.textContent.trim()).catch(() => 'missing');
+    check(st === 'Saved to your results log', `save status shows "${st}"`);
+    check(saveReqs.length === 1, `exactly one save request observed (${saveReqs.length})`);
+    const sr = saveReqs[0];
+    if (sr) {
+      check(sr.status === 201, `save request returned HTTP ${sr.status} (expected 201)${STUB_SAVE ? ' [stubbed]' : ''}`);
+      check(sr.headers['prefer'] === 'return=minimal', 'save uses Prefer: return=minimal (no SELECT needed)');
+      check(!!sr.headers['apikey'] && !/service_role|sb_secret_/.test(JSON.stringify(sr.headers)), 'save sends an apikey and no service/secret key');
+      const body = JSON.parse(sr.body);
+      check(body.client_attempt_id === attempt.attemptId, `payload client_attempt_id = ${body.client_attempt_id}`);
+      check(body.score_correct === expected.correct && body.score_total === n, `payload score ${body.score_correct}/${body.score_total}`);
+      check(body.guessed_count === expected.guessed && body.guessed_correct === expected.guessedCorrect && body.flagged_count === expected.flagged, 'payload guessed/flagged counts match');
+      check(Array.isArray(body.answers) && body.answers.length === n, `payload has ${body.answers?.length} per-question answers`);
+      const mapOk = set.questions.every((q, i) => { const a = body.answers[i]; return a.question_id === q.id && a.correct_answer === q.answer && a.is_correct === (a.selected === q.answer); });
+      check(mapOk, 'payload answers use ORIGINAL letters (correct_answer matches the bank, is_correct consistent)');
+      const dOk = body.domain_scores.every((d) => expected.domains[d.domain] && expected.domains[d.domain].correct === d.correct && expected.domains[d.domain].total === d.total);
+      check(dOk, 'payload per-domain scores match');
+    }
+  }
 
   const domains = await page.$$eval('[data-testid="domains"] tbody tr', (els) => Object.fromEntries(els.map((e) => [e.dataset.domain, e.querySelectorAll('td')[1].textContent.trim()])));
   for (const [d, v] of Object.entries(expected.domains)) {

@@ -12,12 +12,19 @@ export const isConfigured = (cfg = { url: SUPABASE_URL, key: SUPABASE_ANON_KEY }
 function read(key) { try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return Array.isArray(v) ? v : []; } catch { return []; } }
 function write(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage unavailable */ } }
 
+// Publishable keys (sb_publishable_...) go in apikey only; legacy JWT anon keys also go in Authorization.
+function authHeaders(key) {
+  const h = { apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+  if (!String(key).startsWith('sb_')) h.Authorization = `Bearer ${key}`;
+  return h;
+}
+
 /** POST one payload. Resolves { ok, duplicate, status }. Never throws. */
 export async function postResult(payload, cfg = { url: SUPABASE_URL, key: SUPABASE_ANON_KEY, table: RESULTS_TABLE }, fetchImpl = globalThis.fetch) {
   try {
     const res = await fetchImpl(`${cfg.url.replace(/\/$/, '')}/rest/v1/${cfg.table || RESULTS_TABLE}`, {
       method: 'POST',
-      headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: authHeaders(cfg.key),
       body: JSON.stringify(payload),
       keepalive: false,
     });
