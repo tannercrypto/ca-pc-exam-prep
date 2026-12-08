@@ -36,7 +36,13 @@ await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile
 const consoleErrors = [];
 page.on('console', (m) => { if (m.type() === 'error') consoleErrors.push(m.text()); });
 page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e.message}`));
-page.on('requestfailed', (r) => consoleErrors.push(`requestfailed: ${r.method()} ${r.url()} ${r.failure()?.errorText}`));
+page.on('requestfailed', (r) => {
+  // Chrome reports ERR_ABORTED on an empty-body 201 from PostgREST (return=minimal) even though the
+  // response arrived and the fetch resolved; ignore only when a 2xx response was actually received.
+  const resp = r.response();
+  if (resp && resp.status() >= 200 && resp.status() < 300 && r.method() === 'POST') return;
+  consoleErrors.push(`requestfailed: ${r.method()} ${r.url()} ${r.failure()?.errorText}`);
+});
 const badResponses = [];
 page.on('response', (r) => { if (r.status() >= 400) badResponses.push(`${r.status()} ${r.url()}`); });
 
