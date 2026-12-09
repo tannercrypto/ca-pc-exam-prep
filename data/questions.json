@@ -1,330 +1,1186 @@
 {
- "version": 1,
- "exam": "California Property & Casualty Broker-Agent (practice)",
- "source_note": "Original LICENSE IQ questions, not real exam items. Domains follow CDI's 2025 P&C educational objectives.",
- "sets": [
-  {
-   "id": "diag-1",
-   "title": "Diagnostic Round 1: Fundamentals + CA law",
-   "questions": [
+  "version": 1,
+  "exam": "California Property & Casualty Broker-Agent (practice)",
+  "source_note": "Original LICENSE IQ questions, not real exam items. Domains follow CDI's 2025 P&C educational objectives.",
+  "sets": [
     {
-     "id": "D1-01",
-     "domain": "General Insurance",
-     "topic": "Risk",
-     "ca_specific": false,
-     "difficulty": "easy",
-     "question": "A risk that offers only a chance of loss and no chance of gain is:",
-     "choices": {
-      "A": "Speculative",
-      "B": "Pure",
-      "C": "Static",
-      "D": "Dynamic"
-     },
-     "answer": "B",
-     "explanation": "Pure risk has only two outcomes, loss or no loss. Only pure risks are insurable.",
-     "wrong": {
-      "A": "Speculative risk includes a chance of gain, like gambling or investing, so it isn't insurable.",
-      "C": "Static risks come from natural causes or human error in an unchanging economy. That's a different classification.",
-      "D": "Dynamic risks come from economic or social change. That's also a different classification."
-     }
+      "id": "diag-1",
+      "title": "Diagnostic Round 1: Fundamentals + CA law",
+      "questions": [
+        {
+          "id": "D1-01",
+          "domain": "General Insurance",
+          "topic": "Risk",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A risk that offers only a chance of loss and no chance of gain is:",
+          "choices": {
+            "A": "Speculative",
+            "B": "Pure",
+            "C": "Static",
+            "D": "Dynamic"
+          },
+          "answer": "B",
+          "explanation": "Pure risk has only two outcomes, loss or no loss. Only pure risks are insurable.",
+          "wrong": {
+            "A": "Speculative risk includes a chance of gain, like gambling or investing, so it isn't insurable.",
+            "C": "Static risks come from natural causes or human error in an unchanging economy. That's a different classification.",
+            "D": "Dynamic risks come from economic or social change. That's also a different classification."
+          }
+        },
+        {
+          "id": "D1-02",
+          "domain": "General Insurance",
+          "topic": "Hazards",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An insured who gets careless about locking up because \"insurance will cover it\" is showing a:",
+          "choices": {
+            "A": "Physical hazard",
+            "B": "Moral hazard",
+            "C": "Morale hazard",
+            "D": "Peril"
+          },
+          "answer": "C",
+          "explanation": "Morale hazard is indifference or carelessness that comes from having insurance. Think of 'morale' as attitude.",
+          "wrong": {
+            "A": "A physical hazard is a tangible condition, like oily rags or bad wiring.",
+            "B": "A moral hazard is dishonesty, such as deliberately causing or inflating a loss.",
+            "D": "A peril is the cause of loss itself, such as fire or theft."
+          }
+        },
+        {
+          "id": "D1-03",
+          "domain": "General Insurance",
+          "topic": "Indemnity",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "The principle that puts the insured back in the same financial position they were in before the loss is:",
+          "choices": {
+            "A": "Subrogation",
+            "B": "Indemnity",
+            "C": "Utmost good faith",
+            "D": "Insurable interest"
+          },
+          "answer": "B",
+          "explanation": "Indemnity means making the insured whole, with no profit from a loss.",
+          "wrong": {
+            "A": "Subrogation is the insurer's right to recover from a liable third party after paying a claim.",
+            "C": "Utmost good faith is the duty of both parties to be honest.",
+            "D": "Insurable interest means the insured would suffer a financial loss. It's a prerequisite, not the make-whole principle."
+          }
+        },
+        {
+          "id": "D1-04",
+          "domain": "General Insurance",
+          "topic": "Insurable interest",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "In property insurance, insurable interest must exist:",
+          "choices": {
+            "A": "At application only",
+            "B": "At the time of loss",
+            "C": "At both application and loss",
+            "D": "Only when the policy is issued"
+          },
+          "answer": "B",
+          "explanation": "For property and casualty, insurable interest must exist when the loss happens. (Life insurance is the opposite: it must exist at application.)",
+          "wrong": {
+            "A": "Insurable interest at application only is the life insurance rule.",
+            "C": "The P&C exam answer is the time of loss alone, so 'both' is wrong here.",
+            "D": "Policy issue isn't the test point."
+          }
+        },
+        {
+          "id": "D1-05",
+          "domain": "General Insurance",
+          "topic": "Contracts",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A policy written by the insurer and offered take-it-or-leave-it, with ambiguities interpreted against the insurer, is a contract of:",
+          "choices": {
+            "A": "Aleatory",
+            "B": "Unilateral",
+            "C": "Adhesion",
+            "D": "Conditional"
+          },
+          "answer": "C",
+          "explanation": "A contract of adhesion is drafted by one party and accepted as-is by the other, so courts read any ambiguity against the drafter (the insurer).",
+          "wrong": {
+            "A": "Aleatory means an unequal exchange of value that depends on chance.",
+            "B": "Unilateral means only the insurer makes an enforceable promise.",
+            "D": "Conditional means the insured must meet conditions, like giving notice of loss, to collect."
+          }
+        },
+        {
+          "id": "D1-06",
+          "domain": "Property Insurance",
+          "topic": "Coinsurance",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A building is valued at $400,000 under an 80% coinsurance clause and insured for $240,000. It has a $50,000 loss. Ignoring the deductible, the insurer pays:",
+          "choices": {
+            "A": "$50,000",
+            "B": "$37,500",
+            "C": "$30,000",
+            "D": "$40,000"
+          },
+          "answer": "B",
+          "explanation": "Required insurance = $400,000 x 80% = $320,000. Did over Should: $240,000 / $320,000 = 0.75. Then $50,000 x 0.75 = $37,500.",
+          "wrong": {
+            "A": "$50,000 would only be paid if he carried at least $320,000.",
+            "C": "$30,000 uses 60% (240k/400k) instead of dividing by the required amount.",
+            "D": "$40,000 is 80% of the loss. The coinsurance percentage isn't applied to the loss directly."
+          }
+        },
+        {
+          "id": "D1-07",
+          "domain": "General Insurance",
+          "topic": "Subrogation",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "After paying a claim, the insurer sues the negligent third party who caused the loss. This is:",
+          "choices": {
+            "A": "Salvage",
+            "B": "Subrogation",
+            "C": "Contribution",
+            "D": "Arbitration"
+          },
+          "answer": "B",
+          "explanation": "Subrogation transfers the insured's right of recovery to the insurer once it pays, which keeps the insured from collecting twice.",
+          "wrong": {
+            "A": "Salvage is the insurer taking and selling damaged property after paying for it.",
+            "C": "Contribution is splitting a loss among several insurers.",
+            "D": "Arbitration settles disputes over the amount of loss."
+          }
+        },
+        {
+          "id": "D1-08",
+          "domain": "General Insurance",
+          "topic": "Warranties",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A statement guaranteed to be true that can void the policy if it's false is a:",
+          "choices": {
+            "A": "Representation",
+            "B": "Warranty",
+            "C": "Concealment",
+            "D": "Estoppel"
+          },
+          "answer": "B",
+          "explanation": "A warranty is a statement guaranteed to be true and is part of the contract. A breach can void coverage.",
+          "wrong": {
+            "A": "A representation is believed true to the best of the applicant's knowledge. Only a material misrepresentation voids the policy.",
+            "C": "Concealment is withholding a material fact.",
+            "D": "Estoppel stops a party from denying a right it led the other party to rely on."
+          }
+        },
+        {
+          "id": "D1-09",
+          "domain": "General Insurance",
+          "topic": "Insurer types",
+          "ca_specific": true,
+          "difficulty": "easy",
+          "question": "An insurer incorporated in Arizona and admitted in California is, in California, a:",
+          "choices": {
+            "A": "Domestic insurer",
+            "B": "Foreign insurer",
+            "C": "Alien insurer",
+            "D": "Nonadmitted insurer"
+          },
+          "answer": "B",
+          "explanation": "Foreign means formed in another U.S. state. Being admitted (licensed) in California doesn't change that.",
+          "wrong": {
+            "A": "A domestic insurer is formed in California.",
+            "C": "An alien insurer is formed outside the U.S.",
+            "D": "A nonadmitted insurer isn't licensed in California, and this one is admitted."
+          }
+        },
+        {
+          "id": "D1-10",
+          "domain": "General Insurance",
+          "topic": "Agency authority",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "Authority that isn't written in the agency contract but is needed to carry out the agent's express duties is:",
+          "choices": {
+            "A": "Express",
+            "B": "Implied",
+            "C": "Apparent",
+            "D": "Fiduciary"
+          },
+          "answer": "B",
+          "explanation": "Implied authority is the unwritten authority reasonably needed to do what the contract expressly allows, like collecting premiums when you're authorized to sell.",
+          "wrong": {
+            "A": "Express authority is spelled out in writing.",
+            "C": "Apparent authority is what the public reasonably believes the agent has because of the insurer's conduct.",
+            "D": "Fiduciary is a duty of trust, not a type of authority."
+          }
+        },
+        {
+          "id": "D1-11",
+          "domain": "General Insurance",
+          "topic": "Premium handling",
+          "ca_specific": true,
+          "difficulty": "easy",
+          "question": "In California, premiums a licensee collects on behalf of an insurer are held:",
+          "choices": {
+            "A": "In a fiduciary capacity",
+            "B": "As the agent's earned income",
+            "C": "Only in a Commissioner-approved escrow",
+            "D": "At the agent's discretion until the policy is issued"
+          },
+          "answer": "A",
+          "explanation": "Premium funds are held in trust in a fiduciary capacity (CIC 1733). Commingling them with operating funds or diverting them is a violation.",
+          "wrong": {
+            "B": "Premiums belong to the insurer or the insured, not the agent. Only the commission becomes the agent's.",
+            "C": "No special Commissioner-approved escrow is required. A fiduciary trust account is the rule.",
+            "D": "The agent has no discretion over trust funds."
+          }
+        },
+        {
+          "id": "D1-12",
+          "domain": "Personal Lines",
+          "topic": "CA auto financial responsibility",
+          "ca_specific": true,
+          "difficulty": "easy",
+          "question": "California's current minimum auto liability limits are:",
+          "choices": {
+            "A": "15/30/5",
+            "B": "30/60/15",
+            "C": "25/50/25",
+            "D": "50/100/25"
+          },
+          "answer": "B",
+          "explanation": "Since Jan 1, 2025 (SB 1107), the minimums are $30,000 per person for bodily injury, $60,000 per accident for bodily injury, and $15,000 for property damage. A further increase is scheduled for 2035.",
+          "wrong": {
+            "A": "15/30/5 is the old limit, before 2025. Watch for outdated study materials.",
+            "C": "25/50/25 is another state's style of limit, not California's.",
+            "D": "50/100/25 is the step scheduled for 2035, not today's minimum."
+          }
+        },
+        {
+          "id": "D1-13",
+          "domain": "Personal Lines",
+          "topic": "CA auto cancellation",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "A California personal auto insurer cancelling for nonpayment of premium must give at least:",
+          "choices": {
+            "A": "5 days' notice",
+            "B": "10 days' notice",
+            "C": "20 days' notice",
+            "D": "30 days' notice"
+          },
+          "answer": "B",
+          "explanation": "Nonpayment gets 10 days' notice. Other permitted cancellation reasons get 20 days, and a nonrenewal gets 30 days.",
+          "wrong": {
+            "A": "5 days isn't a California auto notice period.",
+            "C": "20 days is for cancellation on other permitted grounds.",
+            "D": "30 days is the auto nonrenewal notice."
+          }
+        },
+        {
+          "id": "D1-14",
+          "domain": "Personal Lines",
+          "topic": "Homeowners forms",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "An HO-3 covers the dwelling on what basis?",
+          "choices": {
+            "A": "Named perils, basic form",
+            "B": "Open perils (special form)",
+            "C": "Named perils, broad form",
+            "D": "Fire only"
+          },
+          "answer": "B",
+          "explanation": "An HO-3 covers the dwelling and other structures (Coverages A and B) on an open-perils (special) basis. Personal property (Coverage C) is on a broad named-perils basis.",
+          "wrong": {
+            "A": "Basic named perils is the HO-1, or DP-1 on the dwelling side.",
+            "C": "Broad named perils applies to the HO-3's Coverage C, or to the HO-2 dwelling.",
+            "D": "No standard homeowners form covers fire only."
+          }
+        },
+        {
+          "id": "D1-15",
+          "domain": "Commercial",
+          "topic": "CGL",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "In a commercial general liability policy, Coverage B covers:",
+          "choices": {
+            "A": "Bodily injury and property damage",
+            "B": "Personal and advertising injury",
+            "C": "Medical payments",
+            "D": "Products-completed operations"
+          },
+          "answer": "B",
+          "explanation": "Coverage B covers personal and advertising injury: libel, slander, false arrest, invasion of privacy, wrongful eviction, and infringement in advertising.",
+          "wrong": {
+            "A": "Bodily injury and property damage is Coverage A.",
+            "C": "Medical payments is Coverage C, which pays regardless of fault.",
+            "D": "Products-completed operations is a hazard with its own aggregate inside Coverage A, not Coverage B."
+          }
+        }
+      ],
+      "type": "diagnostic",
+      "time_limit_minutes": null
     },
     {
-     "id": "D1-02",
-     "domain": "General Insurance",
-     "topic": "Hazards",
-     "ca_specific": false,
-     "difficulty": "medium",
-     "question": "An insured who gets careless about locking up because \"insurance will cover it\" is showing a:",
-     "choices": {
-      "A": "Physical hazard",
-      "B": "Moral hazard",
-      "C": "Morale hazard",
-      "D": "Peril"
-     },
-     "answer": "C",
-     "explanation": "Morale hazard is indifference or carelessness that comes from having insurance. Think of 'morale' as attitude.",
-     "wrong": {
-      "A": "A physical hazard is a tangible condition, like oily rags or bad wiring.",
-      "B": "A moral hazard is dishonesty, such as deliberately causing or inflating a loss.",
-      "D": "A peril is the cause of loss itself, such as fire or theft."
-     }
+      "id": "diag-2",
+      "title": "Diagnostic Round 2: Property + Personal lines (incl. CA residential law)",
+      "type": "diagnostic",
+      "time_limit_minutes": 26,
+      "questions": [
+        {
+          "id": "D2-01",
+          "domain": "Personal Lines",
+          "topic": "Homeowners forms",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A client rents an apartment and wants coverage for her furniture, clothing and electronics, plus personal liability. Which homeowners form fits?",
+          "choices": {
+            "A": "HO-4 Contents (Tenant's) Form",
+            "B": "HO-6 Unit-Owner's Form",
+            "C": "HO-8 Modified Coverage Form",
+            "D": "HO-2 Broad Form"
+          },
+          "answer": "A",
+          "explanation": "HO-4 is the renters form: personal property (Coverage C), loss of use and liability. There's no dwelling coverage because the tenant doesn't own the building.",
+          "wrong": {
+            "B": "HO-6 is for condo/co-op unit owners and adds coverage for the unit's interior building elements.",
+            "C": "HO-8 is for owner-occupied older homes where replacement cost far exceeds market value.",
+            "D": "HO-2 is a named-perils form for owner-occupied dwellings, not a tenant form."
+          }
+        },
+        {
+          "id": "D2-02",
+          "domain": "Personal Lines",
+          "topic": "Homeowners forms",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A condominium owner wants coverage for her personal property and for the cabinets, flooring and fixtures inside her unit that the HOA master policy does not cover. Which form is designed for this?",
+          "choices": {
+            "A": "HO-4",
+            "B": "HO-6",
+            "C": "HO-3",
+            "D": "DP-1"
+          },
+          "answer": "B",
+          "explanation": "HO-6 is the unit-owners form. It covers personal property plus building items within the unit the owner is responsible for, and coordinates with the association's master policy.",
+          "wrong": {
+            "A": "HO-4 covers a tenant's contents only, with no coverage for building elements the owner is responsible for.",
+            "C": "HO-3 insures a whole owner-occupied dwelling, not a condo unit.",
+            "D": "DP-1 is a basic named-perils dwelling fire policy, often for rentals, with no built-in liability."
+          }
+        },
+        {
+          "id": "D2-03",
+          "domain": "Personal Lines",
+          "topic": "Homeowners forms",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "Which homeowners form covers BOTH the dwelling and personal property on an open-perils (special) basis without endorsement?",
+          "choices": {
+            "A": "HO-2",
+            "B": "HO-3",
+            "C": "HO-5",
+            "D": "HO-8"
+          },
+          "answer": "C",
+          "explanation": "HO-5 Comprehensive gives open-perils coverage on Coverage A, B and C. HO-3 is open perils on the dwelling but named perils (broad) on personal property.",
+          "wrong": {
+            "A": "HO-2 Broad Form is named perils on both dwelling and contents.",
+            "B": "HO-3 is open perils on the dwelling and other structures, but personal property is named perils.",
+            "D": "HO-8 is the most restrictive form, with basic named perils."
+          }
+        },
+        {
+          "id": "D2-04",
+          "domain": "Personal Lines",
+          "topic": "Homeowners forms",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A 1920s craftsman home has a market value well below what it would cost to rebuild with like materials. The owner-occupant wants a form that settles losses on a repair-with-functional-equivalent basis. Which form fits?",
+          "choices": {
+            "A": "HO-5",
+            "B": "HO-6",
+            "C": "HO-4",
+            "D": "HO-8"
+          },
+          "answer": "D",
+          "explanation": "HO-8 Modified Coverage is meant for older homes where replacement cost exceeds market value. It settles with common, functionally equivalent materials and covers limited named perils.",
+          "wrong": {
+            "A": "HO-5 is the broadest form and assumes replacement-cost settlement, which is the mismatch HO-8 solves.",
+            "B": "HO-6 is for condo unit owners.",
+            "C": "HO-4 is for tenants and has no dwelling coverage."
+          }
+        },
+        {
+          "id": "D2-05",
+          "domain": "Personal Lines",
+          "topic": "HO coverages A-D",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "Under a standard ISO homeowners policy, Coverage B (Other Structures) is automatically provided at what amount?",
+          "choices": {
+            "A": "10% of the Coverage A limit",
+            "B": "50% of the Coverage A limit",
+            "C": "20% of the Coverage A limit",
+            "D": "Whatever amount is scheduled separately; there's no automatic amount"
+          },
+          "answer": "A",
+          "explanation": "Coverage B (detached garage, fence, shed) is automatically 10% of Coverage A, and it's additional insurance. It can be raised by endorsement (Other Structures increased limits).",
+          "wrong": {
+            "B": "50% is the usual automatic Coverage C (personal property) amount on HO-2/3, not Coverage B.",
+            "C": "20% is the usual Coverage D (loss of use) amount on an HO-3, not Coverage B.",
+            "D": "Coverage B comes automatically. Scheduling is only needed to raise it."
+          }
+        },
+        {
+          "id": "D2-06",
+          "domain": "Personal Lines",
+          "topic": "HO coverages A-D",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A kitchen fire (covered peril) makes a family's home uninhabitable for 8 weeks. Their extra hotel and meal costs above normal living expenses fall under:",
+          "choices": {
+            "A": "Coverage C - Personal Property",
+            "B": "Coverage D - Loss of Use (Additional Living Expense)",
+            "C": "Coverage E - Personal Liability",
+            "D": "Coverage F - Medical Payments to Others"
+          },
+          "answer": "B",
+          "explanation": "Coverage D pays the increase in living costs (ALE), or fair rental value, when a covered loss makes the residence premises unfit to live in.",
+          "wrong": {
+            "A": "Coverage C pays for damaged belongings, not displacement costs.",
+            "C": "Coverage E pays for damage the insured causes to others, not the insured's own costs.",
+            "D": "Coverage F pays medical bills of others injured, not the insured household's living expenses."
+          }
+        },
+        {
+          "id": "D2-07",
+          "domain": "Personal Lines",
+          "topic": "Scheduled personal property",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An HO-3 insured buys a $25,000 engagement ring. Why would her agent recommend a scheduled personal property endorsement?",
+          "choices": {
+            "A": "Jewelry is entirely excluded under Coverage C",
+            "B": "Scheduling makes the ring part of Coverage A",
+            "C": "Coverage C applies a low special limit to jewelry theft and only named perils; scheduling gives the ring its own limit on an open-perils basis",
+            "D": "Scheduling is required by California law for any item over $10,000"
+          },
+          "answer": "C",
+          "explanation": "Coverage C has special (sub) limits for theft of jewelry and covers named perils only (e.g., not mysterious disappearance). The scheduled personal property endorsement insures the item for a stated amount on an open-perils basis, removing it from the Coverage C sublimit.",
+          "wrong": {
+            "A": "Jewelry is covered under Coverage C, just subject to a theft sublimit.",
+            "B": "Coverage A is the dwelling. Scheduled items are inland marine coverage, not dwelling coverage.",
+            "D": "No such legal requirement exists. Scheduling is a coverage choice."
+          }
+        },
+        {
+          "id": "D2-08",
+          "domain": "Personal Lines",
+          "topic": "HO liability / Med Pay",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "Who would NOT be covered under Coverage F (Medical Payments to Others) of a homeowners policy?",
+          "choices": {
+            "A": "A guest who trips on the insured's front steps",
+            "B": "A neighbor bitten by the insured's dog off premises",
+            "C": "A residence employee injured while working on the premises",
+            "D": "The named insured's teenage son who lives in the household"
+          },
+          "answer": "D",
+          "explanation": "Med Pay to Others excludes the named insured and regular residents of the household (other than residence employees). It pays regardless of fault for others injured on the insured location or by an insured's activities or animals.",
+          "wrong": {
+            "A": "Guests injured on the premises are the core case for Coverage F.",
+            "B": "Coverage F applies off premises when injury is caused by an animal owned by or in the care of an insured.",
+            "C": "Residence employees are specifically eligible for Coverage F."
+          }
+        },
+        {
+          "id": "D2-09",
+          "domain": "Personal Lines",
+          "topic": "Earth movement exclusion",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An earthquake (with no earthquake coverage) ruptures a gas line and the home burns. Under a standard HO-3, how is this handled?",
+          "choices": {
+            "A": "The fire damage is covered as an ensuing loss; the direct earthquake shaking damage is not",
+            "B": "Nothing is covered because earthquake started the chain of events",
+            "C": "Everything is covered because fire is always the proximate cause",
+            "D": "Only the gas line repair is covered"
+          },
+          "answer": "A",
+          "explanation": "Earth movement is excluded, but the HO policy gives back direct loss by an ensuing fire (or explosion). So the fire damage is covered and cracking and shaking damage is not.",
+          "wrong": {
+            "B": "The ensuing-loss wording gives back fire that follows earth movement.",
+            "C": "The shaking damage itself stays excluded. Fire doesn't make that covered.",
+            "D": "The gas line damage from shaking is excluded earth movement. The fire is what's covered."
+          }
+        },
+        {
+          "id": "D2-10",
+          "domain": "Personal Lines",
+          "topic": "Flood / NFIP",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A client's home is damaged by rising water from an overflowing river. Where would coverage for this loss normally come from?",
+          "choices": {
+            "A": "Coverage A of the HO-3, as an open-perils loss",
+            "B": "A flood policy, such as one written through the National Flood Insurance Program",
+            "C": "The California FAIR Plan",
+            "D": "The California Earthquake Authority"
+          },
+          "answer": "B",
+          "explanation": "Flood (surface water, overflow of bodies of water) is excluded from homeowners and dwelling policies. Flood coverage comes from a separate flood policy, mainly the federal NFIP.",
+          "wrong": {
+            "A": "Open perils still means subject to exclusions, and flood is excluded.",
+            "C": "The FAIR Plan covers basic named perils such as fire, not flood.",
+            "D": "The CEA writes earthquake coverage only."
+          }
+        },
+        {
+          "id": "D2-11",
+          "domain": "Personal Lines",
+          "topic": "Flood / NFIP",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "Which statement about NFIP flood policies is accurate?",
+          "choices": {
+            "A": "Only agents appointed by FEMA can sell NFIP policies",
+            "B": "NFIP limits are set by each agent based on replacement cost",
+            "C": "A licensed agent can place an NFIP policy for a client, but agents and brokers have no binding authority",
+            "D": "NFIP coverage is mandatory for every California homeowner"
+          },
+          "answer": "C",
+          "explanation": "Per the CDI objectives: any licensed agent may obtain an NFIP policy, agents and brokers have no binding authority, and program dollar limits are fixed by the program. Coverage is mandatory only for buildings in high-risk flood areas with federally backed mortgages.",
+          "wrong": {
+            "A": "No special FEMA appointment is needed. Licensed agents can write through the program.",
+            "B": "Program limits are set by the NFIP, not by agents.",
+            "D": "The mandatory purchase requirement applies only to federally backed mortgages in special flood hazard areas."
+          }
+        },
+        {
+          "id": "D2-12",
+          "domain": "Personal Lines",
+          "topic": "California FAIR Plan",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "A wildfire-zone homeowner gets a California FAIR Plan policy. Which peril is NOT one of the specific perils FAIR Plan covers?",
+          "choices": {
+            "A": "Smoke",
+            "B": "Windstorm or hail",
+            "C": "Vandalism or malicious mischief",
+            "D": "Theft"
+          },
+          "answer": "D",
+          "explanation": "Per the CDI objectives, the FAIR Plan covers specific perils: fire or lightning, explosion, smoke, windstorm or hail, vehicles, and vandalism/malicious mischief. Theft (and liability, water damage, etc.) would need a DIC policy.",
+          "wrong": {
+            "A": "Smoke is on the FAIR Plan peril list.",
+            "B": "Windstorm or hail is on the FAIR Plan peril list.",
+            "C": "Vandalism/malicious mischief is on the FAIR Plan peril list."
+          }
+        },
+        {
+          "id": "D2-13",
+          "domain": "Personal Lines",
+          "topic": "FAIR Plan + DIC",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "After placing a homeowner with the California FAIR Plan, the agent recommends a Difference in Conditions (DIC) policy. Why?",
+          "choices": {
+            "A": "The DIC fills coverage gaps the FAIR Plan doesn't cover, such as theft, water damage and personal liability",
+            "B": "The DIC replaces the FAIR Plan's fire coverage at a lower rate",
+            "C": "California law requires a DIC whenever a FAIR Plan policy is issued",
+            "D": "The DIC provides earthquake coverage through the CEA"
+          },
+          "answer": "A",
+          "explanation": "The FAIR Plan is a basic named-perils policy. A DIC policy from an admitted or surplus lines insurer wraps around it to add the coverages a full homeowners policy would have, so the two have to be coordinated.",
+          "wrong": {
+            "B": "The DIC excludes what the FAIR Plan covers. It doesn't duplicate or replace the fire coverage.",
+            "C": "A DIC is recommended, not required by law.",
+            "D": "CEA earthquake policies are separate and are offered through participating insurers, not via a DIC."
+          }
+        },
+        {
+          "id": "D2-14",
+          "domain": "Personal Lines",
+          "topic": "CA residential cancellation",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "A California homeowners policy has been in force 9 months. The insured stops paying premium. What is the minimum cancellation notice the insurer must give?",
+          "choices": {
+            "A": "20 calendar days",
+            "B": "10 calendar days",
+            "C": "30 days",
+            "D": "75 days"
+          },
+          "answer": "B",
+          "explanation": "CIC 677.4: residential property cancellation notice is at least 20 calendar days, but only 10 calendar days for nonpayment of premium or fraud. After 60 days in force, the insurer may cancel only on the grounds in CIC 676, and nonpayment is one of them.",
+          "wrong": {
+            "A": "20 calendar days is the general notice period. Nonpayment gets the shorter 10.",
+            "C": "30 days is the CA commercial cancellation notice (CIC 677.2) or the auto nonrenewal notice.",
+            "D": "75 days is the residential property nonrenewal notice (CIC 678), not cancellation."
+          }
+        },
+        {
+          "id": "D2-15",
+          "domain": "Personal Lines",
+          "topic": "CA residential nonrenewal",
+          "ca_specific": true,
+          "difficulty": "hard",
+          "question": "A California insurer decides not to renew a homeowners policy. Under CIC 678, at least how many days before expiration must the nonrenewal notice be delivered?",
+          "choices": {
+            "A": "30 days",
+            "B": "45 days",
+            "C": "75 days",
+            "D": "20 days"
+          },
+          "answer": "C",
+          "explanation": "CIC 678 (since July 1, 2020): nonrenewal notice at least 75 days before expiration, along with the California Home Insurance Finder / FAIR Plan / DIC notice. The renewal offer itself is due at least 45 days before expiration.",
+          "wrong": {
+            "A": "30 days is the CA personal auto nonrenewal notice (CIC 663).",
+            "B": "45 days is the residential renewal-offer timing, not the nonrenewal notice.",
+            "D": "20 days is the residential cancellation notice (CIC 677.4) and the auto renewal-offer timing."
+          }
+        },
+        {
+          "id": "D2-16",
+          "domain": "Personal Lines",
+          "topic": "Earthquake / CEA",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "Which statement about earthquake coverage for California residential property is correct?",
+          "choices": {
+            "A": "Earthquake is covered under HO-3 Coverage A unless the insured rejects it in writing",
+            "B": "Only the CEA can write earthquake coverage in California",
+            "C": "The FAIR Plan includes earthquake coverage for wildfire-area homes",
+            "D": "Earthquake is excluded from homeowners and dwelling policies, and insurers writing residential property must offer earthquake coverage"
+          },
+          "answer": "D",
+          "explanation": "Per the CDI objectives (CIC 10081, 10084): earthquake/earth movement is excluded from HO and dwelling policies, and insurers must offer earthquake coverage. It can come from the CEA through participating insurers or from the competitive market.",
+          "wrong": {
+            "A": "Earthquake is excluded from the HO-3. It has to be offered as a separate coverage.",
+            "B": "Private (competitive market) insurers also write earthquake coverage. The CEA is one option.",
+            "C": "The FAIR Plan's perils don't include earthquake."
+          }
+        },
+        {
+          "id": "D2-17",
+          "domain": "Property Insurance",
+          "topic": "ACV vs replacement cost",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A 10-year-old roof costing $20,000 to replace today is destroyed by a covered peril. It had 50% depreciation. On an actual cash value basis, the loss payment (ignoring deductible) is:",
+          "choices": {
+            "A": "$10,000",
+            "B": "$20,000",
+            "C": "$15,000",
+            "D": "$5,000"
+          },
+          "answer": "A",
+          "explanation": "ACV = replacement cost minus depreciation: $20,000 - 50% ($10,000) = $10,000. Replacement cost settlement would pay $20,000 with no deduction for depreciation.",
+          "wrong": {
+            "B": "$20,000 is the replacement cost settlement, with no depreciation taken.",
+            "C": "$15,000 takes only 25% depreciation.",
+            "D": "$5,000 double-counts the depreciation."
+          }
+        },
+        {
+          "id": "D2-18",
+          "domain": "Property Insurance",
+          "topic": "Coinsurance",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A home worth $500,000 to replace is insured for $360,000 under a policy with a 90% coinsurance clause. A $40,000 partial loss occurs. Ignoring the deductible, the insurer pays:",
+          "choices": {
+            "A": "$40,000",
+            "B": "$32,000",
+            "C": "$28,800",
+            "D": "$36,000"
+          },
+          "answer": "B",
+          "explanation": "Required = $500,000 x 90% = $450,000. Did/Should = $360,000 / $450,000 = 0.80. Then $40,000 x 0.80 = $32,000.",
+          "wrong": {
+            "A": "Full payment requires at least $450,000 of insurance.",
+            "C": "$28,800 divides by the full $500,000 value (0.72) instead of the required $450,000.",
+            "D": "$36,000 applies the 90% to the loss, which isn't how coinsurance works."
+          }
+        },
+        {
+          "id": "D2-19",
+          "domain": "Personal Lines",
+          "topic": "Dwelling policy forms",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An investor owns a rental house and wants the dwelling covered on an open-perils basis. Which dwelling form fits?",
+          "choices": {
+            "A": "DP-1 Basic Form",
+            "B": "DP-2 Broad Form",
+            "C": "DP-3 Special Form",
+            "D": "HO-4 Contents Form"
+          },
+          "answer": "C",
+          "explanation": "DP-3 Special covers the dwelling and other structures on an open-perils basis. DP-1 is basic named perils and DP-2 is broad named perils.",
+          "wrong": {
+            "A": "DP-1 covers only basic named perils (fire, lightning, internal explosion, with optional extended coverage and V&MM).",
+            "B": "DP-2 adds more named perils, but it's still named perils, not open perils.",
+            "D": "HO-4 is a tenant's contents form, not dwelling coverage for an owner."
+          }
+        },
+        {
+          "id": "D2-20",
+          "domain": "Personal Lines",
+          "topic": "Inland marine",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "Per the CDI objectives, most inland marine policies (such as a personal articles floater on a camera or musical instruments) provide coverage on what basis?",
+          "choices": {
+            "A": "Basic named-perils only",
+            "B": "Fire and lightning only",
+            "C": "Whatever perils the homeowners Coverage C provides",
+            "D": "Open-peril basis"
+          },
+          "answer": "D",
+          "explanation": "Most inland marine policies are written open peril, which suits mobile property that travels with the insured. Annual transit policies are the usual exception, written on a named-peril basis.",
+          "wrong": {
+            "A": "Named perils is typical of annual transit policies, not most inland marine.",
+            "B": "Fire and lightning only describes a basic fire policy.",
+            "C": "A floater is separate coverage. It doesn't inherit Coverage C's named perils or sublimits."
+          }
+        }
+      ]
     },
     {
-     "id": "D1-03",
-     "domain": "General Insurance",
-     "topic": "Indemnity",
-     "ca_specific": false,
-     "difficulty": "easy",
-     "question": "The principle that puts the insured back in the same financial position they were in before the loss is:",
-     "choices": {
-      "A": "Subrogation",
-      "B": "Indemnity",
-      "C": "Utmost good faith",
-      "D": "Insurable interest"
-     },
-     "answer": "B",
-     "explanation": "Indemnity means making the insured whole, with no profit from a loss.",
-     "wrong": {
-      "A": "Subrogation is the insurer's right to recover from a liable third party after paying a claim.",
-      "C": "Utmost good faith is the duty of both parties to be honest.",
-      "D": "Insurable interest means the insured would suffer a financial loss. It's a prerequisite, not the make-whole principle."
-     }
-    },
-    {
-     "id": "D1-04",
-     "domain": "General Insurance",
-     "topic": "Insurable interest",
-     "ca_specific": false,
-     "difficulty": "medium",
-     "question": "In property insurance, insurable interest must exist:",
-     "choices": {
-      "A": "At application only",
-      "B": "At the time of loss",
-      "C": "At both application and loss",
-      "D": "Only when the policy is issued"
-     },
-     "answer": "B",
-     "explanation": "For property and casualty, insurable interest must exist when the loss happens. (Life insurance is the opposite: it must exist at application.)",
-     "wrong": {
-      "A": "Insurable interest at application only is the life insurance rule.",
-      "C": "The P&C exam answer is the time of loss alone, so 'both' is wrong here.",
-      "D": "Policy issue isn't the test point."
-     }
-    },
-    {
-     "id": "D1-05",
-     "domain": "General Insurance",
-     "topic": "Contracts",
-     "ca_specific": false,
-     "difficulty": "easy",
-     "question": "A policy written by the insurer and offered take-it-or-leave-it, with ambiguities interpreted against the insurer, is a contract of:",
-     "choices": {
-      "A": "Aleatory",
-      "B": "Unilateral",
-      "C": "Adhesion",
-      "D": "Conditional"
-     },
-     "answer": "C",
-     "explanation": "A contract of adhesion is drafted by one party and accepted as-is by the other, so courts read any ambiguity against the drafter (the insurer).",
-     "wrong": {
-      "A": "Aleatory means an unequal exchange of value that depends on chance.",
-      "B": "Unilateral means only the insurer makes an enforceable promise.",
-      "D": "Conditional means the insured must meet conditions, like giving notice of loss, to collect."
-     }
-    },
-    {
-     "id": "D1-06",
-     "domain": "Property Insurance",
-     "topic": "Coinsurance",
-     "ca_specific": false,
-     "difficulty": "medium",
-     "question": "A building is valued at $400,000 under an 80% coinsurance clause and insured for $240,000. It has a $50,000 loss. Ignoring the deductible, the insurer pays:",
-     "choices": {
-      "A": "$50,000",
-      "B": "$37,500",
-      "C": "$30,000",
-      "D": "$40,000"
-     },
-     "answer": "B",
-     "explanation": "Required insurance = $400,000 x 80% = $320,000. Did over Should: $240,000 / $320,000 = 0.75. Then $50,000 x 0.75 = $37,500.",
-     "wrong": {
-      "A": "$50,000 would only be paid if he carried at least $320,000.",
-      "C": "$30,000 uses 60% (240k/400k) instead of dividing by the required amount.",
-      "D": "$40,000 is 80% of the loss. The coinsurance percentage isn't applied to the loss directly."
-     }
-    },
-    {
-     "id": "D1-07",
-     "domain": "General Insurance",
-     "topic": "Subrogation",
-     "ca_specific": false,
-     "difficulty": "easy",
-     "question": "After paying a claim, the insurer sues the negligent third party who caused the loss. This is:",
-     "choices": {
-      "A": "Salvage",
-      "B": "Subrogation",
-      "C": "Contribution",
-      "D": "Arbitration"
-     },
-     "answer": "B",
-     "explanation": "Subrogation transfers the insured's right of recovery to the insurer once it pays, which keeps the insured from collecting twice.",
-     "wrong": {
-      "A": "Salvage is the insurer taking and selling damaged property after paying for it.",
-      "C": "Contribution is splitting a loss among several insurers.",
-      "D": "Arbitration settles disputes over the amount of loss."
-     }
-    },
-    {
-     "id": "D1-08",
-     "domain": "General Insurance",
-     "topic": "Warranties",
-     "ca_specific": false,
-     "difficulty": "medium",
-     "question": "A statement guaranteed to be true that can void the policy if it's false is a:",
-     "choices": {
-      "A": "Representation",
-      "B": "Warranty",
-      "C": "Concealment",
-      "D": "Estoppel"
-     },
-     "answer": "B",
-     "explanation": "A warranty is a statement guaranteed to be true and is part of the contract. A breach can void coverage.",
-     "wrong": {
-      "A": "A representation is believed true to the best of the applicant's knowledge. Only a material misrepresentation voids the policy.",
-      "C": "Concealment is withholding a material fact.",
-      "D": "Estoppel stops a party from denying a right it led the other party to rely on."
-     }
-    },
-    {
-     "id": "D1-09",
-     "domain": "General Insurance",
-     "topic": "Insurer types",
-     "ca_specific": true,
-     "difficulty": "easy",
-     "question": "An insurer incorporated in Arizona and admitted in California is, in California, a:",
-     "choices": {
-      "A": "Domestic insurer",
-      "B": "Foreign insurer",
-      "C": "Alien insurer",
-      "D": "Nonadmitted insurer"
-     },
-     "answer": "B",
-     "explanation": "Foreign means formed in another U.S. state. Being admitted (licensed) in California doesn't change that.",
-     "wrong": {
-      "A": "A domestic insurer is formed in California.",
-      "C": "An alien insurer is formed outside the U.S.",
-      "D": "A nonadmitted insurer isn't licensed in California, and this one is admitted."
-     }
-    },
-    {
-     "id": "D1-10",
-     "domain": "General Insurance",
-     "topic": "Agency authority",
-     "ca_specific": false,
-     "difficulty": "medium",
-     "question": "Authority that isn't written in the agency contract but is needed to carry out the agent's express duties is:",
-     "choices": {
-      "A": "Express",
-      "B": "Implied",
-      "C": "Apparent",
-      "D": "Fiduciary"
-     },
-     "answer": "B",
-     "explanation": "Implied authority is the unwritten authority reasonably needed to do what the contract expressly allows, like collecting premiums when you're authorized to sell.",
-     "wrong": {
-      "A": "Express authority is spelled out in writing.",
-      "C": "Apparent authority is what the public reasonably believes the agent has because of the insurer's conduct.",
-      "D": "Fiduciary is a duty of trust, not a type of authority."
-     }
-    },
-    {
-     "id": "D1-11",
-     "domain": "General Insurance",
-     "topic": "Premium handling",
-     "ca_specific": true,
-     "difficulty": "easy",
-     "question": "In California, premiums a licensee collects on behalf of an insurer are held:",
-     "choices": {
-      "A": "In a fiduciary capacity",
-      "B": "As the agent's earned income",
-      "C": "Only in a Commissioner-approved escrow",
-      "D": "At the agent's discretion until the policy is issued"
-     },
-     "answer": "A",
-     "explanation": "Premium funds are held in trust in a fiduciary capacity (CIC 1733). Commingling them with operating funds or diverting them is a violation.",
-     "wrong": {
-      "B": "Premiums belong to the insurer or the insured, not the agent. Only the commission becomes the agent's.",
-      "C": "No special Commissioner-approved escrow is required. A fiduciary trust account is the rule.",
-      "D": "The agent has no discretion over trust funds."
-     }
-    },
-    {
-     "id": "D1-12",
-     "domain": "Personal Lines",
-     "topic": "CA auto financial responsibility",
-     "ca_specific": true,
-     "difficulty": "easy",
-     "question": "California's current minimum auto liability limits are:",
-     "choices": {
-      "A": "15/30/5",
-      "B": "30/60/15",
-      "C": "25/50/25",
-      "D": "50/100/25"
-     },
-     "answer": "B",
-     "explanation": "Since Jan 1, 2025 (SB 1107), the minimums are $30,000 per person for bodily injury, $60,000 per accident for bodily injury, and $15,000 for property damage. A further increase is scheduled for 2035.",
-     "wrong": {
-      "A": "15/30/5 is the old limit, before 2025. Watch for outdated study materials.",
-      "C": "25/50/25 is another state's style of limit, not California's.",
-      "D": "50/100/25 is the step scheduled for 2035, not today's minimum."
-     }
-    },
-    {
-     "id": "D1-13",
-     "domain": "Personal Lines",
-     "topic": "CA auto cancellation",
-     "ca_specific": true,
-     "difficulty": "medium",
-     "question": "A California personal auto insurer cancelling for nonpayment of premium must give at least:",
-     "choices": {
-      "A": "5 days' notice",
-      "B": "10 days' notice",
-      "C": "20 days' notice",
-      "D": "30 days' notice"
-     },
-     "answer": "B",
-     "explanation": "Nonpayment gets 10 days' notice. Other permitted cancellation reasons get 20 days, and a nonrenewal gets 30 days.",
-     "wrong": {
-      "A": "5 days isn't a California auto notice period.",
-      "C": "20 days is for cancellation on other permitted grounds.",
-      "D": "30 days is the auto nonrenewal notice."
-     }
-    },
-    {
-     "id": "D1-14",
-     "domain": "Personal Lines",
-     "topic": "Homeowners forms",
-     "ca_specific": false,
-     "difficulty": "easy",
-     "question": "An HO-3 covers the dwelling on what basis?",
-     "choices": {
-      "A": "Named perils, basic form",
-      "B": "Open perils (special form)",
-      "C": "Named perils, broad form",
-      "D": "Fire only"
-     },
-     "answer": "B",
-     "explanation": "An HO-3 covers the dwelling and other structures (Coverages A and B) on an open-perils (special) basis. Personal property (Coverage C) is on a broad named-perils basis.",
-     "wrong": {
-      "A": "Basic named perils is the HO-1, or DP-1 on the dwelling side.",
-      "C": "Broad named perils applies to the HO-3's Coverage C, or to the HO-2 dwelling.",
-      "D": "No standard homeowners form covers fire only."
-     }
-    },
-    {
-     "id": "D1-15",
-     "domain": "Commercial",
-     "topic": "CGL",
-     "ca_specific": false,
-     "difficulty": "easy",
-     "question": "In a commercial general liability policy, Coverage B covers:",
-     "choices": {
-      "A": "Bodily injury and property damage",
-      "B": "Personal and advertising injury",
-      "C": "Medical payments",
-      "D": "Products-completed operations"
-     },
-     "answer": "B",
-     "explanation": "Coverage B covers personal and advertising injury: libel, slander, false arrest, invasion of privacy, wrongful eviction, and infringement in advertising.",
-     "wrong": {
-      "A": "Bodily injury and property damage is Coverage A.",
-      "C": "Medical payments is Coverage C, which pays regardless of fault.",
-      "D": "Products-completed operations is a hazard with its own aggregate inside Coverage A, not Coverage B."
-     }
+      "id": "diag-3",
+      "title": "Diagnostic Round 3: Commercial property, BOP, crime, marine (incl. CA commercial cancellation)",
+      "type": "diagnostic",
+      "time_limit_minutes": 26,
+      "questions": [
+        {
+          "id": "D3-01",
+          "domain": "Commercial",
+          "topic": "CPP structure",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "An underwriter calls a policy a Commercial Package Policy (CPP) rather than a monoline policy. What does it have to contain?",
+          "choices": {
+            "A": "Common policy declarations and conditions plus two or more coverage parts",
+            "B": "One coverage part with several endorsements attached",
+            "C": "A commercial auto coverage part",
+            "D": "Both a commercial property part and a CGL part, with no substitutions"
+          },
+          "answer": "A",
+          "explanation": "Under the ISO modular concept, a CPP is the common policy declarations and common policy conditions plus two or more coverage parts (each with its own declarations, conditions and coverage form). A single coverage part is a monoline policy.",
+          "wrong": {
+            "B": "One coverage part, however endorsed, is monoline.",
+            "C": "Commercial auto isn't required; any two eligible coverage parts work.",
+            "D": "Property plus GL is common, but any two or more coverage parts qualify."
+          }
+        },
+        {
+          "id": "D3-02",
+          "domain": "Commercial",
+          "topic": "CPP common policy conditions",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A CPP lists three named insureds. Under the common policy conditions, who is responsible for paying premiums and receives any return premium?",
+          "choices": {
+            "A": "All named insureds, jointly and equally",
+            "B": "The first named insured",
+            "C": "The mortgage holder or loss payee",
+            "D": "The producer of record"
+          },
+          "answer": "B",
+          "explanation": "The common policy conditions give the first named insured the duties of paying premium, receiving return premium and cancellation notices, and requesting changes.",
+          "wrong": {
+            "A": "Other named insureds are covered, but the premium and notice duties sit with the first named insured.",
+            "C": "Mortgage holders have rights under the property conditions but don't owe premium.",
+            "D": "The producer isn't a party to the policy."
+          }
+        },
+        {
+          "id": "D3-03",
+          "domain": "Commercial",
+          "topic": "BPP: tenant improvements and betterments",
+          "ca_specific": false,
+          "difficulty": "hard",
+          "question": "A restaurant tenant spent $120,000 on its build-out. A covered fire destroys it, and the landlord repairs the space at the landlord's own expense. Under the tenant's BPP coverage form, what is paid for the improvements and betterments?",
+          "choices": {
+            "A": "Full replacement cost of the build-out",
+            "B": "Actual cash value of the build-out",
+            "C": "Nothing for the improvements and betterments",
+            "D": "A share of the original cost based on the lease time left"
+          },
+          "answer": "C",
+          "explanation": "Under the BPP valuation condition, if others pay to repair or replace the tenant's improvements and betterments at no cost to the tenant, nothing is paid for them.",
+          "wrong": {
+            "A": "Replacement cost needs the optional replacement cost coverage, and the tenant still has no loss here.",
+            "B": "ACV applies when the tenant makes the repairs promptly at its own expense.",
+            "D": "The share of original cost applies when the improvements aren't repaired or replaced promptly."
+          }
+        },
+        {
+          "id": "D3-04",
+          "domain": "Commercial",
+          "topic": "BPP: vacancy",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An insured's warehouse has been vacant for 75 days when vandals cause $40,000 of damage. The policy is a BPP with special causes of loss and no endorsements. What happens?",
+          "choices": {
+            "A": "Paid in full, since vandalism is a covered cause of loss",
+            "B": "Paid less 15% for the vacancy",
+            "C": "Paid only if the building was listed for sale",
+            "D": "Not paid; it would have been covered if a vacancy permit endorsement had been added"
+          },
+          "answer": "D",
+          "explanation": "After more than 60 consecutive days vacant, vandalism, sprinkler leakage, building glass breakage and attempted theft aren't covered. A vacancy permit endorsement waives the vacancy restriction for the period it shows.",
+          "wrong": {
+            "A": "The vacancy condition removes vandalism coverage after 60 days.",
+            "B": "The 15% reduction applies to other covered losses, not to the listed perils.",
+            "C": "A sale listing doesn't change the vacancy condition."
+          }
+        },
+        {
+          "id": "D3-05",
+          "domain": "Commercial",
+          "topic": "Coinsurance",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A building is valued at $1,000,000 at the time of loss. The policy has an 80% coinsurance clause and a $600,000 limit. A covered loss is $200,000. Ignoring the deductible, what does the insurer pay?",
+          "choices": {
+            "A": "$150,000",
+            "B": "$200,000",
+            "C": "$120,000",
+            "D": "$160,000"
+          },
+          "answer": "A",
+          "explanation": "Required = 80% x $1,000,000 = $800,000. Carried/required = 600/800 = 75%. 75% x $200,000 = $150,000.",
+          "wrong": {
+            "B": "That would be right only if the insured carried at least $800,000.",
+            "C": "That divides by the full $1,000,000 value instead of the 80% requirement.",
+            "D": "That's 80% of the loss, which isn't how the formula works."
+          }
+        },
+        {
+          "id": "D3-06",
+          "domain": "Commercial",
+          "topic": "Value reporting form",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A wholesaler's BPP is modified by a value reporting form because inventory swings seasonally. If the insured fails to make the required reports of value, what's the most the insurer will pay?",
+          "choices": {
+            "A": "50% of the amount otherwise payable",
+            "B": "75% of the amount otherwise payable",
+            "C": "80% of the amount otherwise payable",
+            "D": "100%, with the premium settled at audit"
+          },
+          "answer": "B",
+          "explanation": "Per the CDI Property objectives, 75% is the most that will be paid if the insured fails to make the required reports.",
+          "wrong": {
+            "A": "50% isn't the reporting-form penalty.",
+            "C": "80% is a common coinsurance percentage, not the reporting penalty.",
+            "D": "Failing to report carries a penalty; it isn't fixed at audit."
+          }
+        },
+        {
+          "id": "D3-07",
+          "domain": "Commercial",
+          "topic": "Causes of loss forms",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A retailer wants theft of its business personal property covered under its commercial property policy. Which causes of loss form includes theft?",
+          "choices": {
+            "A": "Basic",
+            "B": "Broad",
+            "C": "Special",
+            "D": "None; theft is available only under a crime policy"
+          },
+          "answer": "C",
+          "explanation": "The special form is open perils (risk of direct physical loss unless excluded or limited), so theft is covered, subject to its limitations. Basic and broad are named-perils forms that don't list theft.",
+          "wrong": {
+            "A": "Basic is named perils and doesn't include theft.",
+            "B": "Broad adds perils like falling objects, weight of snow/ice/sleet and water damage, but not theft.",
+            "D": "Crime forms cover money, securities and employee theft, but the special form covers theft of other property."
+          }
+        },
+        {
+          "id": "D3-08",
+          "domain": "Commercial",
+          "topic": "Commercial property exclusions",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "Heavy rain makes the city sewer back up into a retail store. The store has commercial property with the special causes of loss form and no endorsements. Is the damage covered?",
+          "choices": {
+            "A": "Yes, because the special form is open perils",
+            "B": "Yes, as accidental discharge of water",
+            "C": "Only if the backup started inside the building",
+            "D": "No; the water exclusion applies to sewer backup, along with flood and tidal waves"
+          },
+          "answer": "D",
+          "explanation": "Most commercial property exclusions sit in the causes of loss forms. The special form's water exclusion covers flood, tidal waves and water that backs up through sewers or drains. Coverage can often be added back by endorsement for extra premium.",
+          "wrong": {
+            "A": "Open perils still has exclusions, and water backup is one of them.",
+            "B": "Accidental discharge covers water from a plumbing or heating system, not backup from a sewer.",
+            "C": "The exclusion doesn't depend on where the backup starts."
+          }
+        },
+        {
+          "id": "D3-09",
+          "domain": "Commercial",
+          "topic": "Mortgage holder clause",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "The owner of an insured building commits arson, and the insurer denies his claim. The building has a mortgage holder listed in the declarations, which has met its policy obligations. What's the mortgage holder's position?",
+          "choices": {
+            "A": "The insurer still pays the mortgage holder up to its interest",
+            "B": "The mortgage holder gets nothing because the insured's claim was denied",
+            "C": "The insurer pays the insured and mortgage holder jointly",
+            "D": "The mortgage holder recovers only if it caused the policy to be issued"
+          },
+          "answer": "A",
+          "explanation": "The mortgage holder's rights are protected even when the insured's claim is denied for the insured's act or neglect, as long as the mortgage holder meets its own obligations. The insurer can then take over the mortgage holder's rights against the insured.",
+          "wrong": {
+            "B": "Protecting the lender in exactly this case is the point of the clause.",
+            "C": "A joint payment would reward the arsonist.",
+            "D": "There is no such requirement."
+          }
+        },
+        {
+          "id": "D3-10",
+          "domain": "Commercial",
+          "topic": "Business income trigger",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A restaurant closes for 5 days because the city shuts the street for scheduled road work. There's no damage to the restaurant or nearby property. Under the business income (and extra expense) form, what's covered?",
+          "choices": {
+            "A": "The full 5 days of lost income",
+            "B": "Nothing; coverage needs direct physical loss or damage at the described premises by a covered cause of loss",
+            "C": "Only the extra expense to stay open",
+            "D": "Lost income after a 72-hour waiting period"
+          },
+          "answer": "B",
+          "explanation": "Business income and extra expense coverage starts only when there's direct physical loss or damage to property at the described premises from a covered cause of loss. Scheduled road work with no physical damage doesn't trigger it.",
+          "wrong": {
+            "A": "No physical loss means no trigger.",
+            "C": "Extra expense has the same physical loss trigger.",
+            "D": "A waiting period only matters after a covered loss."
+          }
+        },
+        {
+          "id": "D3-11",
+          "domain": "Commercial",
+          "topic": "Business income from dependent properties",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A furniture maker gets 90% of its hardwood from one supplier. The supplier's mill burns down and the maker has to shut down. What coverage responds to the maker's lost income?",
+          "choices": {
+            "A": "Extra expense",
+            "B": "Leasehold interest",
+            "C": "Business income from dependent properties",
+            "D": "Extended period of indemnity"
+          },
+          "answer": "C",
+          "explanation": "Dependent properties coverage pays for income lost because of damage to property the insured doesn't own or operate but depends on, such as a key supplier, customer or manufacturing location.",
+          "wrong": {
+            "A": "Extra expense pays the cost of avoiding or minimizing a shutdown after damage at the insured's premises.",
+            "B": "Leasehold interest covers losing a favorable lease after a covered loss.",
+            "D": "Extended period of indemnity adds time after the insured reopens. It doesn't cover a supplier's loss."
+          }
+        },
+        {
+          "id": "D3-12",
+          "domain": "Commercial",
+          "topic": "Extra expense",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "After a fire, a dairy distributor has to keep deliveries going no matter what. It rents temporary refrigerated trucks and space at triple the normal cost. Which coverage is built for this?",
+          "choices": {
+            "A": "Business income only",
+            "B": "Leasehold interest",
+            "C": "Ordinance or law",
+            "D": "Extra expense"
+          },
+          "answer": "D",
+          "explanation": "Extra expense pays necessary costs above normal operating costs to avoid or minimize a suspension of operations. It suits businesses that must keep running after a loss.",
+          "wrong": {
+            "A": "Business income pays lost net income and continuing expenses during a shutdown, not the extra cost of staying open.",
+            "B": "Leasehold interest covers loss of a below-market lease.",
+            "C": "Ordinance or law covers building-code costs after a loss."
+          }
+        },
+        {
+          "id": "D3-13",
+          "domain": "Commercial",
+          "topic": "Ordinance or law",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An older building is 60% damaged by a covered fire. Local code requires the undamaged part to be torn down and the rebuild to meet current code. Which coverage pays the costs the standard form excludes?",
+          "choices": {
+            "A": "Ordinance or law",
+            "B": "Builder's risk",
+            "C": "Glass",
+            "D": "Agreed value"
+          },
+          "answer": "A",
+          "explanation": "The standard forms exclude ordinance or law costs. The ordinance or law endorsement can cover loss to the undamaged part, demolition cost and the higher cost of building to code.",
+          "wrong": {
+            "B": "Builder's risk covers buildings under construction.",
+            "C": "Glass coverage deals with glass breakage.",
+            "D": "Agreed value suspends coinsurance. It doesn't add code-upgrade coverage."
+          }
+        },
+        {
+          "id": "D3-14",
+          "domain": "Commercial",
+          "topic": "Equipment breakdown",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A bakery's main oven motor burns out from electrical arcing, and the inventory inside spoils. The bakery has commercial property with the special causes of loss form. Which coverage is designed for this loss?",
+          "choices": {
+            "A": "It's already fully covered by the special causes of loss form",
+            "B": "Equipment breakdown (boiler and machinery)",
+            "C": "Inland marine",
+            "D": "Business income alone"
+          },
+          "answer": "B",
+          "explanation": "The special form excludes mechanical breakdown and electrical damage to equipment. Equipment breakdown coverage (formerly boiler and machinery) fills that gap and can include spoilage.",
+          "wrong": {
+            "A": "Open perils still excludes mechanical and electrical breakdown.",
+            "C": "Inland marine covers property in transit or mobile, not breakdown of fixed machinery.",
+            "D": "Business income needs damage from a covered cause, and breakdown isn't one under the special form."
+          }
+        },
+        {
+          "id": "D3-15",
+          "domain": "Commercial",
+          "topic": "Crime definitions",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "At night, a thief pries open a shop's back door, leaving visible tool marks, and takes merchandise. Under crime insurance definitions, which term best fits?",
+          "choices": {
+            "A": "Robbery",
+            "B": "Employee theft",
+            "C": "Burglary",
+            "D": "Mysterious disappearance"
+          },
+          "answer": "C",
+          "explanation": "Burglary is taking property from inside the premises by someone who unlawfully enters or leaves, with visible signs of forced entry or exit.",
+          "wrong": {
+            "A": "Robbery means taking property from a custodian by violence or threat, or with the custodian seeing it happen.",
+            "B": "The thief isn't an employee.",
+            "D": "Mysterious disappearance is unexplained loss with no evidence of how it happened."
+          }
+        },
+        {
+          "id": "D3-16",
+          "domain": "Commercial",
+          "topic": "Crime: discovery vs loss sustained",
+          "ca_specific": false,
+          "difficulty": "hard",
+          "question": "An agency changes crime carriers. In March 2027 it finds that its bookkeeper embezzled funds in 2025, while the prior carrier's loss-sustained policy was in force. That policy ended more than a year ago. Which form on the new policy would cover this?",
+          "choices": {
+            "A": "A loss sustained form",
+            "B": "A claims-made liability form",
+            "C": "An occurrence liability form",
+            "D": "A discovery form"
+          },
+          "answer": "D",
+          "explanation": "A discovery form pays for losses found during its policy period, even if they happened before its effective date. A loss sustained form pays for losses that happen during its period and are found within one year after it ends.",
+          "wrong": {
+            "A": "A new loss sustained form covers losses that happen during its own period, and the old one's one-year discovery window has closed.",
+            "B": "Claims-made is a liability trigger, not a crime trigger.",
+            "C": "Occurrence is a liability trigger and wouldn't reach a prior-period theft."
+          }
+        },
+        {
+          "id": "D3-17",
+          "domain": "Commercial",
+          "topic": "Inland marine: bill of lading",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A manufacturer ships goods by truck to a customer. What is a bill of lading?",
+          "choices": {
+            "A": "The shipping receipt and contract between the shipper and the carrier",
+            "B": "A certificate of insurance for the cargo",
+            "C": "An ocean marine hull form",
+            "D": "A receipt for goods held in a public warehouse"
+          },
+          "answer": "A",
+          "explanation": "A bill of lading is the carrier's receipt for the goods and the contract of carriage. It sets the terms, including any limit on the carrier's liability, so it matters when sizing transit coverage.",
+          "wrong": {
+            "B": "It isn't evidence of insurance.",
+            "C": "Hull insurance covers the vessel itself.",
+            "D": "A warehouse receipt is a different document."
+          }
+        },
+        {
+          "id": "D3-18",
+          "domain": "Commercial",
+          "topic": "Ocean marine",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A deckhand on an insured charter fishing boat is hurt and sues the owner under the Jones Act. Which ocean marine coverage responds?",
+          "choices": {
+            "A": "Hull",
+            "B": "Protection and indemnity (P&I)",
+            "C": "Cargo",
+            "D": "Freight"
+          },
+          "answer": "B",
+          "explanation": "P&I is the vessel owner's liability coverage, including injury to crew under the Jones Act and claims under the Longshore and Harbor Workers' Compensation Act.",
+          "wrong": {
+            "A": "Hull covers physical damage to the vessel.",
+            "C": "Cargo covers the goods being carried.",
+            "D": "Freight covers the carrier's lost shipping charges."
+          }
+        },
+        {
+          "id": "D3-19",
+          "domain": "Commercial",
+          "topic": "BOP: autos",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A florist with a BOP has an employee who runs deliveries in her own car. The owner worries about being sued over an accident. Which is true?",
+          "choices": {
+            "A": "The BOP's business liability already covers auto accidents",
+            "B": "The BOP's medical expenses section covers it",
+            "C": "Hired and non-owned auto liability can be added to the BOP by endorsement",
+            "D": "Only the employee's personal auto policy can ever respond"
+          },
+          "answer": "C",
+          "explanation": "Commercial auto coverage isn't part of a BOP, but hired and non-owned auto liability can be added by endorsement. That protects the business when employees use their own cars for work.",
+          "wrong": {
+            "A": "BOP liability excludes autos.",
+            "B": "Medical expenses has the same auto exclusion.",
+            "D": "The employee's PAP may apply first, but the business can buy its own coverage."
+          }
+        },
+        {
+          "id": "D3-20",
+          "domain": "Commercial",
+          "topic": "CA commercial cancellation notice",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "A California insurer cancels a commercial package policy mid-term for a substantial increase in hazard (not nonpayment or fraud). What's the minimum advance notice under the California Insurance Code?",
+          "choices": {
+            "A": "10 days",
+            "B": "20 days",
+            "C": "75 days",
+            "D": "30 days"
+          },
+          "answer": "D",
+          "explanation": "CIC 677.2: commercial policies need at least 30 days' notice of cancellation, or 10 days for nonpayment of premium or fraud.",
+          "wrong": {
+            "A": "10 days applies only to nonpayment or fraud.",
+            "B": "20 days is the residential property (CIC 677.4) and auto (CIC 662) cancellation notice.",
+            "C": "75 days is the residential property nonrenewal notice (CIC 678)."
+          }
+        }
+      ]
     }
-   ],
-   "type": "diagnostic",
-   "time_limit_minutes": null
-  }
- ]
+  ]
 }
