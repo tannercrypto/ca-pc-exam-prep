@@ -1181,6 +1181,434 @@
           }
         }
       ]
+    },
+    {
+      "id": "diag-4",
+      "title": "Diagnostic Round 4: Commercial casualty, auto, umbrella, workers' comp, bonds (incl. CA WC law)",
+      "type": "diagnostic",
+      "time_limit_minutes": 26,
+      "questions": [
+        {
+          "id": "D4-01",
+          "domain": "Commercial",
+          "topic": "CGL triggers: occurrence vs claims-made",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A contractor's 2024 CGL policy was occurrence-based. Work done in 2024 causes property damage in 2024, but the owner doesn't sue until 2027. The contractor switched carriers in 2025. Which policy responds?",
+          "choices": {
+            "A": "The 2024 occurrence policy, because the damage happened during its policy period",
+            "B": "The 2027 policy, because that's when the claim was made",
+            "C": "Neither, because the claim came in after the 2024 policy expired",
+            "D": "The 2025 policy, because it was the first renewal after the work"
+          },
+          "answer": "A",
+          "explanation": "An occurrence form is triggered by bodily injury or property damage that happens during the policy period, no matter when the claim is made. The 2024 policy responds even though the suit came years later.",
+          "wrong": {
+            "B": "A claim date only matters on a claims-made form. The 2024 policy was occurrence-based.",
+            "C": "Occurrence policies have no reporting deadline that cuts off coverage after expiration. That's the main advantage of the form.",
+            "D": "The renewal date doesn't matter. What matters is when the damage happened."
+          }
+        },
+        {
+          "id": "D4-02",
+          "domain": "Commercial",
+          "topic": "Claims-made: retroactive date",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A design firm's claims-made E&O policy runs 1/1/2027 to 1/1/2028 with a retroactive date of 1/1/2022. A claim is first made in March 2027 over a design error from 2020. What happens?",
+          "choices": {
+            "A": "Covered, because the claim was first made during the policy period",
+            "B": "Not covered, because the error happened before the retroactive date",
+            "C": "Covered under the basic extended reporting period",
+            "D": "Not covered, because claims-made policies exclude all prior acts"
+          },
+          "answer": "B",
+          "explanation": "A claims-made policy needs two things: the claim is first made during the policy period (or an extended reporting period), and the wrongful act or injury happens on or after the retroactive date. A 2020 error comes before the 1/1/2022 retro date, so it isn't covered.",
+          "wrong": {
+            "A": "Making the claim during the policy period is necessary but not enough. The act also has to come on or after the retro date.",
+            "C": "An ERP extends the time to report claims after a policy ends. It doesn't move the retro date back, and this policy is still in force.",
+            "D": "Prior acts are covered back to the retroactive date. Only acts before that date are excluded."
+          }
+        },
+        {
+          "id": "D4-03",
+          "domain": "Commercial",
+          "topic": "Claims-made: basic extended reporting period (BERP)",
+          "ca_specific": false,
+          "difficulty": "hard",
+          "question": "An insured's ISO claims-made CGL policy is non-renewed and she doesn't buy a supplemental tail. Which statement about the basic extended reporting period is correct?",
+          "choices": {
+            "A": "It must be bought within 30 days at up to 200% of the annual premium",
+            "B": "It covers new injuries that happen after the policy ends",
+            "C": "It applies automatically, at no extra charge, when the policy is cancelled or non-renewed",
+            "D": "It applies only when the insurer cancels for nonpayment"
+          },
+          "answer": "C",
+          "explanation": "In the ISO claims-made CGL, the basic ERP applies automatically and free when the policy is cancelled or non-renewed. It gives extra time to report claims from injuries that happened after the retro date and before the policy ended: 5 years for occurrences reported within 60 days of the end of the policy, and 60 days for the rest. The paid, unlimited option is the supplemental ERP.",
+          "wrong": {
+            "A": "That describes buying the supplemental ERP (the endorsement), not the automatic basic one.",
+            "B": "No ERP covers injuries that happen after the policy ends. It only extends the time to report earlier injuries.",
+            "D": "The BERP applies on cancellation or non-renewal for any reason, not just nonpayment."
+          }
+        },
+        {
+          "id": "D4-04",
+          "domain": "Commercial",
+          "topic": "CGL Coverage B: personal and advertising injury",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "Which claim against a retail store most clearly falls under CGL Coverage B instead of Coverage A?",
+          "choices": {
+            "A": "A customer slips on a wet floor and breaks a wrist",
+            "B": "A display rack falls and damages a customer's car in the lot",
+            "C": "A delivery driver for the store rear-ends another car",
+            "D": "Security guards hold a shopper they wrongly suspect of shoplifting, and the shopper sues for false detention"
+          },
+          "answer": "D",
+          "explanation": "Coverage B covers listed offenses, not accidents. They include false arrest, detention or imprisonment, malicious prosecution, wrongful eviction, libel and slander, invasion of privacy, and some advertising offenses. Wrongfully holding a shopper is one of those offenses.",
+          "wrong": {
+            "A": "A slip-and-fall is accidental bodily injury, so it's Coverage A.",
+            "B": "Accidental damage to someone else's property is Coverage A property damage.",
+            "C": "Auto liability is excluded under the CGL and belongs on a business auto policy."
+          }
+        },
+        {
+          "id": "D4-05",
+          "domain": "Commercial",
+          "topic": "CGL Coverage C: medical payments",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A visitor trips over a cord in an insured's office and needs $2,800 of urgent care. She hasn't threatened to sue. Which CGL coverage can pay her bills without anyone proving the insured was at fault?",
+          "choices": {
+            "A": "Coverage C, medical payments",
+            "B": "Coverage A, bodily injury liability",
+            "C": "Coverage B, personal and advertising injury",
+            "D": "Supplementary payments"
+          },
+          "answer": "A",
+          "explanation": "Coverage C pays reasonable medical expenses for people hurt on the insured's premises or by its operations, regardless of fault, up to the per-person medical payments limit. It often heads off a lawsuit. It doesn't cover the insured's own employees.",
+          "wrong": {
+            "B": "Coverage A pays when the insured is legally liable. That usually takes a claim or suit and a finding of fault.",
+            "C": "Coverage B is for listed offenses like libel or false arrest, not physical injuries.",
+            "D": "Supplementary payments cover things like defense costs and bond premiums, not a visitor's medical bills."
+          }
+        },
+        {
+          "id": "D4-06",
+          "domain": "Commercial",
+          "topic": "CGL exclusions: care, custody and control",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An HVAC contractor drops and breaks a customer's $6,000 rooftop condenser while removing it to service it at the shop. Under an unendorsed CGL, the damage to that unit is most likely:",
+          "choices": {
+            "A": "Covered under Coverage A as accidental property damage",
+            "B": "Excluded, because it was property in the insured's care, custody or control",
+            "C": "Covered under the products-completed operations hazard",
+            "D": "Excluded only if the contractor was grossly negligent"
+          },
+          "answer": "B",
+          "explanation": "The CGL excludes property damage to personal property in the insured's care, custody or control, along with property owned, rented or occupied by the insured. Contractors usually fill the gap with inland marine coverage, such as bailee or installation coverage, or with an endorsement.",
+          "wrong": {
+            "A": "It is accidental property damage, but a specific exclusion takes it out of Coverage A.",
+            "C": "Products-completed operations covers damage after the work is done and away from the insured's premises. Here the work was still going on and the unit was in the insured's control.",
+            "D": "The CCC exclusion doesn't depend on how careless the insured was."
+          }
+        },
+        {
+          "id": "D4-07",
+          "domain": "Commercial",
+          "topic": "CGL: products-completed operations hazard",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A deck builder finishes a job in June. In October, a guest at the homeowner's party is hurt when the railing gives way. This loss falls under which part of the CGL?",
+          "choices": {
+            "A": "Premises and operations",
+            "B": "Personal and advertising injury",
+            "C": "Products-completed operations hazard",
+            "D": "The damage to premises rented to you limit"
+          },
+          "answer": "C",
+          "explanation": "Bodily injury or property damage that happens away from the insured's premises and comes from the insured's product or finished work falls under the products-completed operations hazard. It's subject to its own aggregate limit.",
+          "wrong": {
+            "A": "Premises and operations covers injuries during ongoing work or at the insured's premises. This job was already finished.",
+            "B": "Coverage B is for listed offenses, not physical injuries.",
+            "D": "That limit covers fire and similar damage to premises the insured rents, not injuries from finished work."
+          }
+        },
+        {
+          "id": "D4-08",
+          "domain": "Commercial",
+          "topic": "CGL exclusions: liquor liability",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "Which insured is most likely still covered by an unendorsed CGL for liquor-related injury claims?",
+          "choices": {
+            "A": "A bar that serves a visibly intoxicated patron",
+            "B": "A liquor store that sells to a minor",
+            "C": "A brewery tasting room that charges per pour",
+            "D": "A software company that serves free wine at its holiday party"
+          },
+          "answer": "D",
+          "explanation": "The liquor liability exclusion applies only to insureds in the business of making, distributing, selling, serving or furnishing alcohol. A business that just hosts an event isn't in that business, so its host liquor exposure stays covered. Liquor sellers need a separate liquor liability policy.",
+          "wrong": {
+            "A": "A bar is in the business of serving alcohol, so the exclusion applies.",
+            "B": "A liquor store is in the business of selling alcohol, so the exclusion applies.",
+            "C": "Charging per pour makes the tasting room a seller, so the exclusion applies."
+          }
+        },
+        {
+          "id": "D4-09",
+          "domain": "Commercial",
+          "topic": "Professional liability vs CGL",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "An accountant misses a filing deadline, and her client owes $40,000 in IRS penalties. Why won't the accountant's CGL respond?",
+          "choices": {
+            "A": "The loss is purely financial: no bodily injury, property damage or personal and advertising injury",
+            "B": "CGL policies exclude all claims from paying clients",
+            "C": "The CGL covers only claims made on the insured's premises",
+            "D": "CGL policies cover only intentional acts"
+          },
+          "answer": "A",
+          "explanation": "A CGL covers bodily injury, property damage, and personal and advertising injury. A professional mistake that causes only financial loss doesn't fit any of those, and the policy may have professional services exclusions too. That's what professional liability (E&O) is for. It's usually written on a claims-made basis.",
+          "wrong": {
+            "B": "No exclusion covers paying clients in general. A client hurt in the office could still bring a covered claim.",
+            "C": "The CGL isn't limited to the premises. Its coverage territory is broad.",
+            "D": "The CGL excludes expected or intended injury. It doesn't cover intentional acts."
+          }
+        },
+        {
+          "id": "D4-10",
+          "domain": "Commercial",
+          "topic": "D&O: insuring agreements (Side A/B/C)",
+          "ca_specific": false,
+          "difficulty": "hard",
+          "question": "A company pays to defend its CFO in a shareholder suit, as its bylaws require it to indemnify her. Which D&O insuring agreement pays the company back?",
+          "choices": {
+            "A": "Side A, direct coverage for individual directors and officers",
+            "B": "Side B, corporate reimbursement",
+            "C": "Side C, entity coverage",
+            "D": "The fiduciary liability insuring agreement"
+          },
+          "answer": "B",
+          "explanation": "D&O has three common insuring agreements. Side A pays directors and officers directly when the company can't or won't indemnify them. Side B pays the company back when it indemnifies them. Side C covers the entity's own liability, often for securities claims in public companies.",
+          "wrong": {
+            "A": "Side A applies when the company does not indemnify. Here the company did, so it seeks reimbursement under Side B.",
+            "C": "Side C covers claims against the company itself, not the cost of indemnifying an officer.",
+            "D": "Fiduciary liability covers how benefit plans are managed (ERISA). It doesn't cover shareholder suits against officers."
+          }
+        },
+        {
+          "id": "D4-11",
+          "domain": "Commercial",
+          "topic": "EPLI: claim and wrongful act definitions",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A former employee files a discrimination charge with the EEOC but hasn't sued. A typical EPLI policy treats this as:",
+          "choices": {
+            "A": "Not a claim until a lawsuit is filed",
+            "B": "A claim only if the employee demands money in writing",
+            "C": "A claim, since EPLI definitions usually include administrative or regulatory proceedings such as EEOC charges",
+            "D": "An excluded matter, since government agencies are involved"
+          },
+          "answer": "C",
+          "explanation": "EPLI usually defines a claim broadly: a written demand for money or other relief, a civil suit, or an administrative or regulatory proceeding such as an EEOC charge. Wrongful acts include discrimination, harassment, retaliation, wrongful termination, failure to hire or promote, and a hostile work environment.",
+          "wrong": {
+            "A": "Waiting for a lawsuit is too narrow. Agency charges are usually claims already.",
+            "B": "A demand for non-monetary relief can count as a claim, and agency charges count without any demand letter.",
+            "D": "Agency involvement is exactly what the definition is meant to pick up."
+          }
+        },
+        {
+          "id": "D4-12",
+          "domain": "Commercial",
+          "topic": "Business auto: covered auto symbols",
+          "ca_specific": false,
+          "difficulty": "easy",
+          "question": "A growing contractor wants the broadest possible BAP liability coverage, including autos it may buy, hire or borrow later. Which liability symbol should go on the declarations?",
+          "choices": {
+            "A": "Symbol 7, specifically described autos",
+            "B": "Symbol 2, owned autos only",
+            "C": "Symbol 8, hired autos only",
+            "D": "Symbol 1, any auto"
+          },
+          "answer": "D",
+          "explanation": "Symbol 1 (any auto) gives the broadest liability coverage: owned, hired, non-owned and newly acquired autos. It's used only for liability. Symbol 2 covers owned autos only, 7 covers autos listed on the schedule, 8 covers hired autos, and 9 covers non-owned autos.",
+          "wrong": {
+            "A": "Symbol 7 covers only the autos listed, so anything not listed has a gap.",
+            "B": "Symbol 2 leaves out hired and non-owned autos.",
+            "C": "Symbol 8 covers only hired autos."
+          }
+        },
+        {
+          "id": "D4-13",
+          "domain": "Commercial",
+          "topic": "Business auto: non-owned autos",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A marketing agency owns no vehicles. Staff sometimes drive their own cars to client meetings. If an employee causes a crash on the way to a meeting, which coverage protects the agency when it gets sued?",
+          "choices": {
+            "A": "Non-owned auto liability (symbol 9)",
+            "B": "The employee's personal auto policy only, since the agency can't buy any coverage",
+            "C": "CGL Coverage A",
+            "D": "Hired auto physical damage (symbol 8)"
+          },
+          "answer": "A",
+          "explanation": "Symbol 9 (non-owned autos) protects the business when autos it doesn't own, lease, hire or borrow, including employees' personal cars, are used in its business. The employee's PAP covers the employee first, but the agency can be sued too.",
+          "wrong": {
+            "B": "The PAP protects the employee, not the agency. Agencies can and should buy hired and non-owned coverage, even on a CGL endorsement or a BAP.",
+            "C": "The CGL excludes auto liability.",
+            "D": "Symbol 8 covers hired autos, and physical damage is damage to the vehicle, not liability to others."
+          }
+        },
+        {
+          "id": "D4-14",
+          "domain": "Commercial",
+          "topic": "Garage keepers: legal liability vs direct",
+          "ca_specific": false,
+          "difficulty": "hard",
+          "question": "A hailstorm damages ten customer cars parked overnight at a body shop, and the shop wasn't negligent. The shop wants to pay for the damage to keep its customers. Which garage keepers option would cover this?",
+          "choices": {
+            "A": "Garage keepers legal liability",
+            "B": "Garage keepers direct (primary or excess)",
+            "C": "Garage liability (garage operations)",
+            "D": "The CGL care, custody and control coverage"
+          },
+          "answer": "B",
+          "explanation": "Garage keepers legal liability pays only when the shop is legally liable. With no negligence, it pays nothing. Garage keepers direct coverage pays for covered damage to customers' autos regardless of fault, either primary or excess over the owner's own insurance.",
+          "wrong": {
+            "A": "Legal liability coverage needs the shop to be legally liable, and a hailstorm with no negligence doesn't make it liable.",
+            "C": "Garage liability covers injury and damage to third parties from garage operations, not physical damage to customer cars in the shop's care.",
+            "D": "The CGL excludes property in the insured's care, custody or control. It doesn't cover it."
+          }
+        },
+        {
+          "id": "D4-15",
+          "domain": "Commercial",
+          "topic": "Umbrella vs excess; self-insured retention",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A claim isn't covered by any underlying policy but is covered by the insured's commercial umbrella. What usually happens?",
+          "choices": {
+            "A": "Nothing is paid, because umbrellas only sit above underlying limits",
+            "B": "The umbrella pays from the first dollar with no deductible",
+            "C": "The umbrella drops down and pays after the insured pays the self-insured retention (SIR)",
+            "D": "The underlying insurer has to pay under the umbrella's terms"
+          },
+          "answer": "C",
+          "explanation": "An umbrella sits above scheduled underlying policies and can also cover some claims the underlying policies don't. For those, the insured pays a self-insured retention first and then the umbrella pays. A pure follow-form excess policy only matches the underlying coverage and doesn't fill gaps.",
+          "wrong": {
+            "A": "That describes follow-form excess. An umbrella can cover gaps in the underlying coverage.",
+            "B": "Gap claims are subject to the SIR, so the umbrella doesn't pay from the first dollar.",
+            "D": "Underlying insurers pay only under their own policies, and those don't cover this claim."
+          }
+        },
+        {
+          "id": "D4-16",
+          "domain": "Commercial",
+          "topic": "WC: exclusive remedy and its exceptions (CA)",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "Under California Labor Code section 3602, workers' comp is generally an injured employee's only remedy against the employer. In which situation may the employee also sue the employer for damages?",
+          "choices": {
+            "A": "The employer's safety training was poor",
+            "B": "A coworker was careless",
+            "C": "The employer operated in a high-risk industry",
+            "D": "The employer willfully and physically assaulted the employee"
+          },
+          "answer": "D",
+          "explanation": "Labor Code 3602(b) lists narrow exceptions to exclusive remedy, including injury proximately caused by the employer's willful physical assault, an injury made worse by the employer fraudulently concealing it, and certain injuries from a defective product the employer made and sold to others. Ordinary negligence, even serious negligence, stays inside the comp system.",
+          "wrong": {
+            "A": "Poor training is employer negligence, and the comp system covers it on a no-fault basis.",
+            "B": "A coworker's carelessness is covered by workers' comp. That's the point of no-fault benefits.",
+            "C": "Industry risk doesn't create an exception. Hazardous employers are covered the same way."
+          }
+        },
+        {
+          "id": "D4-17",
+          "domain": "Commercial",
+          "topic": "WC: AB 5 'ABC' test (CA)",
+          "ca_specific": true,
+          "difficulty": "medium",
+          "question": "A roofing company pays a roofer on a 1099 to work on its roofing jobs. He uses his own tools and sets his own hours, and he has no other clients. Under California's ABC test (Labor Code 2775, from AB 5), he is most likely:",
+          "choices": {
+            "A": "An employee, because roofing is within the company's usual course of business",
+            "B": "An independent contractor, because he sets his own hours",
+            "C": "An independent contractor, because he's paid on a 1099",
+            "D": "An employee, but only if he works more than 30 hours a week"
+          },
+          "answer": "A",
+          "explanation": "Under the ABC test, a worker is an employee unless the hiring entity proves all three: (A) he is free from its control and direction, (B) the work is outside the usual course of its business, and (C) he is customarily engaged in an independently established trade or business. Roofing for a roofing company fails prong B. Having no other clients also weakens prong C. A misclassified worker should be on the company's workers' comp policy.",
+          "wrong": {
+            "B": "Freedom over hours goes to prong A only. All three prongs have to be met.",
+            "C": "A 1099 is a tax form. It doesn't settle worker status.",
+            "D": "The ABC test has no hours threshold."
+          }
+        },
+        {
+          "id": "D4-18",
+          "domain": "Commercial",
+          "topic": "WC: temporary disability waiting period (CA)",
+          "ca_specific": true,
+          "difficulty": "hard",
+          "question": "A California worker is injured on the job and is off work, but not hospitalized. When do temporary disability payments start?",
+          "choices": {
+            "A": "From day one in every case",
+            "B": "After a 3-day waiting period, but paid back to day one if disability lasts more than 14 days or he's hospitalized as an inpatient",
+            "C": "After a 7-day waiting period, with no retroactive pay",
+            "D": "Only after 14 days off work"
+          },
+          "answer": "B",
+          "explanation": "Under Labor Code 4652, no temporary disability is paid for the first three days after the employee leaves work because of the injury. If the disability lasts more than 14 days, or the employee is hospitalized as an inpatient, benefits are paid from the date of disability. Medical treatment has no waiting period.",
+          "wrong": {
+            "A": "The 3-day waiting period applies unless the 14-day or inpatient rule is met.",
+            "C": "California's waiting period is 3 days, not 7, and it can be paid back retroactively.",
+            "D": "14 days is the point for retroactive payment, not the start of benefits."
+          }
+        },
+        {
+          "id": "D4-19",
+          "domain": "Commercial",
+          "topic": "WC: medical benefits, therapy visit caps (CA)",
+          "ca_specific": true,
+          "difficulty": "hard",
+          "question": "For California injuries on or after Jan 1, 2004, which statement about workers' comp medical benefits is correct?",
+          "choices": {
+            "A": "Medical care is capped at $50,000 per injury",
+            "B": "Medical care ends 104 weeks after the injury",
+            "C": "Medical care generally has no time or dollar limit, but chiropractic, physical therapy and occupational therapy are each capped at 24 visits per injury",
+            "D": "Chiropractic care isn't covered under California workers' comp"
+          },
+          "answer": "C",
+          "explanation": "The CDI objectives note that covered workers' comp medical expenses have no time or dollar limits. Labor Code 4604.5(c) caps chiropractic, occupational therapy and physical therapy at 24 visits each per industrial injury, subject to the statute's exceptions.",
+          "wrong": {
+            "A": "There's no general dollar cap on comp medical care.",
+            "B": "There's no general time limit on medical care. 104 weeks is a limit on temporary disability, not medical care.",
+            "D": "Chiropractic care is covered, up to 24 visits per injury."
+          }
+        },
+        {
+          "id": "D4-20",
+          "domain": "Commercial",
+          "topic": "Surety bonds: parties and loss payment",
+          "ca_specific": false,
+          "difficulty": "medium",
+          "question": "A city requires a contractor to post a performance bond for a new fire station. The contractor defaults, and the surety pays to finish the job. Which statement is correct?",
+          "choices": {
+            "A": "The city is the principal, and the surety can't recover anything",
+            "B": "The contractor is the obligee and owes the surety nothing",
+            "C": "The surety is the obligee, and the city repays it",
+            "D": "The contractor is the principal and must repay the surety for what it paid"
+          },
+          "answer": "D",
+          "explanation": "A surety bond has three parties. The principal (the contractor) promises to perform, the obligee (the city) is protected, and the surety guarantees the performance. Unlike insurance, a surety underwrites expecting no losses and can seek reimbursement from the principal, usually under an indemnity agreement.",
+          "wrong": {
+            "A": "The city is the obligee, and the surety does have a right to recover from the principal.",
+            "B": "The contractor is the principal, and principals indemnify the surety.",
+            "C": "The surety guarantees performance, so it isn't the obligee. The city doesn't repay it."
+          }
+        }
+      ]
     }
   ]
 }
