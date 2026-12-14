@@ -1,0 +1,426 @@
+{
+ "version": 1,
+ "note": "Curated map from a missed question to the study chapter section that teaches it. Key = the question's set id + topic (exact, case-insensitive). 'section' is the heading's number (\"2\" = the heading that starts \"2.\") or an exact heading such as \"Overview\". An entry with no 'set' applies to every set. Anything not listed falls back to an automatic heading-word match, then to the chapter. Written by hand from the section contents; checked by tools/validate-study.mjs.",
+ "entries": [
+  {
+   "set": "diag-1",
+   "topic": "Risk",
+   "chapter": "ch1",
+   "section": "1"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Hazards",
+   "chapter": "ch1",
+   "section": "1"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Indemnity",
+   "chapter": "ch1",
+   "section": "2"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Insurable interest",
+   "chapter": "ch1",
+   "section": "2"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Contracts",
+   "chapter": "ch1",
+   "section": "3"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Coinsurance",
+   "chapter": "ch1",
+   "section": "5"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Subrogation",
+   "chapter": "ch1",
+   "section": "5"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Warranties",
+   "chapter": "ch1",
+   "section": "3"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Insurer types",
+   "chapter": "ch1",
+   "section": "6"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Agency authority",
+   "chapter": "ch1",
+   "section": "7"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Premium handling",
+   "chapter": "ch1",
+   "section": "8"
+  },
+  {
+   "set": "diag-1",
+   "topic": "CA auto financial responsibility",
+   "chapter": "ch1",
+   "section": "8"
+  },
+  {
+   "set": "diag-1",
+   "topic": "CA auto cancellation",
+   "chapter": "ch1",
+   "section": "8"
+  },
+  {
+   "set": "diag-1",
+   "topic": "Homeowners forms",
+   "chapter": "ch1",
+   "section": "8"
+  },
+  {
+   "set": "diag-1",
+   "topic": "CGL",
+   "chapter": "ch1",
+   "section": "8"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Homeowners forms",
+   "chapter": "ch2",
+   "section": "2"
+  },
+  {
+   "set": "diag-2",
+   "topic": "HO coverages A-D",
+   "chapter": "ch2",
+   "section": "3"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Scheduled personal property",
+   "chapter": "ch2",
+   "section": "11"
+  },
+  {
+   "set": "diag-2",
+   "topic": "HO liability / Med Pay",
+   "chapter": "ch2",
+   "section": "5"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Earth movement exclusion",
+   "chapter": "ch2",
+   "section": "4"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Flood / NFIP",
+   "chapter": "ch2",
+   "section": "9"
+  },
+  {
+   "set": "diag-2",
+   "topic": "California FAIR Plan",
+   "chapter": "ch2",
+   "section": "9"
+  },
+  {
+   "set": "diag-2",
+   "topic": "FAIR Plan + DIC",
+   "chapter": "ch2",
+   "section": "9"
+  },
+  {
+   "set": "diag-2",
+   "topic": "CA residential cancellation",
+   "chapter": "ch2",
+   "section": "8"
+  },
+  {
+   "set": "diag-2",
+   "topic": "CA residential nonrenewal",
+   "chapter": "ch2",
+   "section": "8"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Earthquake / CEA",
+   "chapter": "ch2",
+   "section": "9"
+  },
+  {
+   "set": "diag-2",
+   "topic": "ACV vs replacement cost",
+   "chapter": "ch2",
+   "section": "3"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Coinsurance",
+   "chapter": "ch2",
+   "section": "3"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Dwelling policy forms",
+   "chapter": "ch2",
+   "section": "7"
+  },
+  {
+   "set": "diag-2",
+   "topic": "Inland marine",
+   "chapter": "ch2",
+   "section": "11"
+  },
+  {
+   "set": "diag-3",
+   "topic": "CPP structure",
+   "chapter": "ch3",
+   "section": "1"
+  },
+  {
+   "set": "diag-3",
+   "topic": "CPP common policy conditions",
+   "chapter": "ch3",
+   "section": "1"
+  },
+  {
+   "set": "diag-3",
+   "topic": "BPP: tenant improvements and betterments",
+   "chapter": "ch3",
+   "section": "2"
+  },
+  {
+   "set": "diag-3",
+   "topic": "BPP: vacancy",
+   "chapter": "ch3",
+   "section": "2"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Coinsurance",
+   "chapter": "ch3",
+   "section": "2"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Value reporting form",
+   "chapter": "ch3",
+   "section": "2"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Causes of loss forms",
+   "chapter": "ch3",
+   "section": "3"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Commercial property exclusions",
+   "chapter": "ch3",
+   "section": "3"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Mortgage holder clause",
+   "chapter": "ch3",
+   "section": "2"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Business income trigger",
+   "chapter": "ch3",
+   "section": "4"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Business income from dependent properties",
+   "chapter": "ch3",
+   "section": "4"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Extra expense",
+   "chapter": "ch3",
+   "section": "4"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Ordinance or law",
+   "chapter": "ch3",
+   "section": "3"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Equipment breakdown",
+   "chapter": "ch3",
+   "section": "5"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Crime definitions",
+   "chapter": "ch3",
+   "section": "6"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Crime: discovery vs loss sustained",
+   "chapter": "ch3",
+   "section": "6"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Inland marine: bill of lading",
+   "chapter": "ch3",
+   "section": "7"
+  },
+  {
+   "set": "diag-3",
+   "topic": "Ocean marine",
+   "chapter": "ch3",
+   "section": "7"
+  },
+  {
+   "set": "diag-3",
+   "topic": "BOP: autos",
+   "chapter": "ch3",
+   "section": "8"
+  },
+  {
+   "set": "diag-3",
+   "topic": "CA commercial cancellation notice",
+   "chapter": "ch3",
+   "section": "10"
+  },
+  {
+   "set": "diag-4",
+   "topic": "CGL triggers: occurrence vs claims-made",
+   "chapter": "ch4",
+   "section": "2"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Claims-made: retroactive date",
+   "chapter": "ch4",
+   "section": "2"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Claims-made: basic extended reporting period (BERP)",
+   "chapter": "ch4",
+   "section": "2"
+  },
+  {
+   "set": "diag-4",
+   "topic": "CGL Coverage B: personal and advertising injury",
+   "chapter": "ch4",
+   "section": "1"
+  },
+  {
+   "set": "diag-4",
+   "topic": "CGL Coverage C: medical payments",
+   "chapter": "ch4",
+   "section": "1"
+  },
+  {
+   "set": "diag-4",
+   "topic": "CGL exclusions: care, custody and control",
+   "chapter": "ch4",
+   "section": "1"
+  },
+  {
+   "set": "diag-4",
+   "topic": "CGL: products-completed operations hazard",
+   "chapter": "ch4",
+   "section": "1"
+  },
+  {
+   "set": "diag-4",
+   "topic": "CGL exclusions: liquor liability",
+   "chapter": "ch4",
+   "section": "1"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Professional liability vs CGL",
+   "chapter": "ch4",
+   "section": "3"
+  },
+  {
+   "set": "diag-4",
+   "topic": "D&O: insuring agreements (Side A/B/C)",
+   "chapter": "ch4",
+   "section": "3"
+  },
+  {
+   "set": "diag-4",
+   "topic": "EPLI: claim and wrongful act definitions",
+   "chapter": "ch4",
+   "section": "3"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Business auto: covered auto symbols",
+   "chapter": "ch4",
+   "section": "4"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Business auto: non-owned autos",
+   "chapter": "ch4",
+   "section": "4"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Garage keepers: legal liability vs direct",
+   "chapter": "ch4",
+   "section": "4"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Umbrella vs excess; self-insured retention",
+   "chapter": "ch4",
+   "section": "5"
+  },
+  {
+   "set": "diag-4",
+   "topic": "WC: exclusive remedy and its exceptions (CA)",
+   "chapter": "ch4",
+   "section": "6"
+  },
+  {
+   "set": "diag-4",
+   "topic": "WC: AB 5 'ABC' test (CA)",
+   "chapter": "ch4",
+   "section": "6"
+  },
+  {
+   "set": "diag-4",
+   "topic": "WC: temporary disability waiting period (CA)",
+   "chapter": "ch4",
+   "section": "6"
+  },
+  {
+   "set": "diag-4",
+   "topic": "WC: medical benefits, therapy visit caps (CA)",
+   "chapter": "ch4",
+   "section": "6"
+  },
+  {
+   "set": "diag-4",
+   "topic": "Surety bonds: parties and loss payment",
+   "chapter": "ch4",
+   "section": "7"
+  }
+ ]
+}

@@ -17,9 +17,13 @@ const raw = JSON.parse(readFileSync(join(here, '..', 'data', 'questions.json'), 
 const data = normalizeData(raw);
 const set = data.sets[0];
 
-test('real questions.json normalizes: 1 set, 15 questions, no warnings', () => {
-  assert.equal(data.sets.length, 1);
+test('real questions.json normalizes: every set has questions, diag-1 has 15, no warnings', () => {
+  // (This used to assert exactly 1 set; the bank now grows as LICENSE IQ adds diagnostics.)
+  assert.equal(data.sets.length, raw.sets.length);
+  assert.ok(data.sets.length >= 1);
+  assert.equal(set.id, 'diag-1');
   assert.equal(set.questions.length, 15);
+  assert.ok(data.sets.every((s) => s.questions.length > 0));
   assert.deepEqual(data.warnings, []);
 });
 

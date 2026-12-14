@@ -20,7 +20,9 @@ mkdirSync(SHOTS, { recursive: true });
 const cfgSrc = readFileSync(join(here, '..', 'js', 'config.mjs'), 'utf8');
 const SB_URL = (cfgSrc.match(/SUPABASE_URL\s*=\s*'([^']*)'/) || [])[1] || '';
 const SB_HOST = SB_URL ? new URL(SB_URL).hostname : null;
-const STUB_SAVE = process.env.E2E_STUB_SAVE === '1'; // local runs: fake the Supabase endpoint (no real rows)
+// SAFE BY DEFAULT: the Supabase endpoint is faked so no row is ever written to the live results table.
+// Only E2E_LIVE_SAVE=1 (deliberate, against a throwaway project) sends the real save request.
+const STUB_SAVE = process.env.E2E_LIVE_SAVE !== '1';
 const bank = JSON.parse(readFileSync(join(here, '..', 'data', 'questions.json'), 'utf8'));
 const set = bank.sets[0];
 

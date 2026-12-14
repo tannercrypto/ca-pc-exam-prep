@@ -5,8 +5,11 @@
   "description": "Static practice-test site for the California Property & Casualty Broker-Agent exam",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/unit.test.mjs",
+    "test": "node --test tests/unit.test.mjs tests/study.test.mjs",
     "test:e2e": "node tests/e2e.mjs",
-    "sync": "./sync.sh"
+    "test:e2e-extra": "node tests/e2e-extra.mjs",
+    "test:e2e-study": "node tests/e2e-study.mjs",
+    "sync": "./sync.sh",
+    "validate:study": "node tools/validate-study.mjs data/study.json --questions data/questions.json --map data/study-map.json"
   }
 }
